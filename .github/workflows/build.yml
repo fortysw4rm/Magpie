@@ -35,6 +35,7 @@ jobs:
     needs: checks
     runs-on: windows-2025-vs2026
     strategy:
+      fail-fast: false
       matrix:
         compiler: ["MSVC", "ClangCL"]
         platform: ["x64", "ARM64"]
