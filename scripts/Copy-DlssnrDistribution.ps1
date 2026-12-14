@@ -6,6 +6,9 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
+# MSBuild can launch Windows PowerShell with another host's module search path.
+Import-Module (Join-Path $PSHOME 'Modules\Microsoft.PowerShell.Utility\Microsoft.PowerShell.Utility.psd1') -ErrorAction Stop
+Import-Module (Join-Path $PSHOME 'Modules\Microsoft.PowerShell.Security\Microsoft.PowerShell.Security.psd1') -ErrorAction Stop
 # A release uses the same prepared dependency as an ordinary build. Keep the
 # optional archive beside the main ZIP, never inside the application directory.
 $files = @(@{ Name = 'nvngx_dlssnr.dll'; Directory = $PackageDirectory })
