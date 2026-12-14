@@ -56,9 +56,9 @@ jobs:
         path: ~/.conan2/p
         key: Conan-${{ env.CONAN_VERSION }}-${{ hashFiles('src/**/conanfile.py', 'src/**/conanfile.txt', 'src/_ConanDeps/*.profile', 'conan-locks/*.lock') }}-${{ matrix.compiler }}-${{ matrix.platform }}
 
-    - name: Fetch NVIDIA VFX build inputs
+    - name: Fetch experimental x64 SDK inputs
       if: matrix.platform == 'x64'
-      run: ./scripts/Fetch-NvidiaVfxBuildInputs.ps1
+      run: ./scripts/Fetch-ExperimentalFeatureInputs.ps1
 
     - name: Build
       if: github.ref != 'refs/heads/dev' && github.ref != 'refs/heads/main'
@@ -67,6 +67,10 @@ jobs:
     - name: Build and sign
       if: github.ref == 'refs/heads/dev' || github.ref == 'refs/heads/main'
       run: python scripts/publish.py --compiler=${{ matrix.compiler }} --platform=${{ matrix.platform }} --pfx-path=certs\Magpie.pfx --pfx-password="${{ secrets.MAGPIE_PFX_PASSWORD }}"
+
+    - name: Stage experimental package docs
+      if: matrix.platform == 'x64' && github.ref != 'refs/heads/dev' && github.ref != 'refs/heads/main'
+      run: ./scripts/Stage-ExperimentalPackageDocs.ps1 -PackageDirectory publish/${{ matrix.platform }}
 
     - name: Save hash
       id: hash
