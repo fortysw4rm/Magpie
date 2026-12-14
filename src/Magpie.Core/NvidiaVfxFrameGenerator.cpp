@@ -140,6 +140,7 @@ struct NvidiaVfxFrameGenerator::Impl {};
 
 NvidiaVfxFrameGenerator::NvidiaVfxFrameGenerator() = default;
 NvidiaVfxFrameGenerator::~NvidiaVfxFrameGenerator() = default;
+#ifdef MP_ENABLE_NVIDIA_VFX
 // The VFG DLL imports ucrtbase!getenv and reads FGX_LARGE_FLOW_RESOLUTION when
 // the effect is loaded (NvVFX_Load), not on each run. HybridCRT's _wputenv_s
 // updates that shared UCRT table; SetEnvironmentVariableW updates the process
@@ -174,6 +175,7 @@ static void ApplyNvidiaVfxVfgFlowResolution(uint32_t resolution) noexcept {
 	publish(text, true);
 	state.overridden = true;
 }
+#endif
 bool NvidiaVfxFrameGenerator::Initialize(DeviceResources& resources, ID3D11Texture2D* input,
 	const NvidiaVfxFrameGenerationSettings& settings) noexcept {
 #ifdef MP_ENABLE_NVIDIA_VFX
