@@ -33,6 +33,7 @@ For fixed 2x SDR generation, the group can contain the entries below. This list 
 | XeSS SR | `XeSS\XeSS_SR` |
 | DLSSNR | `DLSSNR\DLSSNR_AI_Filter` |
 | Nvidia VFX VSR | `RTXVideo\RTXVideo_VSR` |
+| RTX Video Denoise | `RTXVideo\RTXVideo_Denoise` |
 | Nvidia VFX Upscale | `NvidiaVFX\Upscale` |
 | NIS | `NIS\NIS` |
 | NVSharpen | `NIS\NVSharpen` |

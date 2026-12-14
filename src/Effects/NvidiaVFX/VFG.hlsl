@@ -16,6 +16,7 @@ int multiplier;
 //!DEFAULT 1
 //!OPTION 0 Performance
 //!OPTION 1 Balanced
+//!OPTION 2 High
 int model;
 
 //!PARAMETER

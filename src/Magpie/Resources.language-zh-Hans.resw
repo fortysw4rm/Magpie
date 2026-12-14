@@ -2206,6 +2206,7 @@
   <data name="EffectParam_NvidiaVFX_VFG_model_Label" xml:space="preserve"><value>模型档位</value></data>
   <data name="EffectParam_NvidiaVFX_VFG_model_Option_0" xml:space="preserve"><value>性能</value></data>
   <data name="EffectParam_NvidiaVFX_VFG_model_Option_1" xml:space="preserve"><value>均衡</value></data>
+  <data name="EffectParam_NvidiaVFX_VFG_model_Option_2" xml:space="preserve"><value>高</value></data>
   <data name="EffectParam_NvidiaVFX_VFG_multiplier_Label" xml:space="preserve"><value>帧数倍率</value></data>
   <data name="EffectParam_RTXVideo_RTXVideo_HDR_debanding_Label" xml:space="preserve"><value>去色带</value></data>
   <data name="EffectParam_RTXVideo_RTXVideo_VSR_category_Label" xml:space="preserve"><value>分类</value></data>
@@ -2490,7 +2491,7 @@
   <data name="EffectParam_RTXVideo_RTXVideo_VSR_strength_Description" xml:space="preserve"><value>选择当前分类的处理档位；流媒体提供中／极高档。可实时切换，切换时可能短暂等待模型加载。</value></data>
   <data name="EffectParam_RTXVideo_RTXVideo_Denoise_strength_Description" xml:space="preserve"><value>选择降噪处理档位，从中档开始调节颗粒与细节的保留程度。可实时切换，切换时可能短暂等待模型加载。</value></data>
   <data name="EffectParam_NvidiaVFX_Upscale_sharpness_Description" xml:space="preserve"><value>增强放大后的边缘清晰度；过高时容易产生边缘光圈，0 为纯放大。可实时调整。</value></data>
-  <data name="EffectParam_NvidiaVFX_VFG_model_Description" xml:space="preserve"><value>性能档侧重较低计算开销，均衡档使用更复杂的模型。可实时切换，切换时可能短暂等待模型加载。</value></data>
+  <data name="EffectParam_NvidiaVFX_VFG_model_Description" xml:space="preserve"><value>性能档侧重较低计算开销，均衡档使用更复杂的模型，高档使用最高复杂度模型。可实时切换，切换时可能短暂等待模型加载。</value></data>
   <data name="EffectParam_NvidiaVFX_VFG_multiplier_Description" xml:space="preserve"><value>设置相对基础帧率的目标输出倍率；较高倍率增加处理开销，实际输出受硬件与显示节奏影响。修改后需重新启动缩放。</value></data>
   <data name="EffectParam_NvidiaVFX_VFG_automaticShotDetection_Description" xml:space="preserve"><value>识别镜头切换，切换时沿用当前画面，以保持场景过渡清楚。修改后需重新启动缩放。</value></data>
   <data name="EffectParam_RTXVideo_RTXVideo_HDR_contrast_Description" xml:space="preserve"><value>调整亮部与暗部的明暗对比。可实时调整。</value></data>

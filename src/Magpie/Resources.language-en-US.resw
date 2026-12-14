@@ -2206,6 +2206,7 @@ Saved {0}, but {1} could not be saved. Open details to inspect why.</value></dat
   <data name="EffectParam_NvidiaVFX_VFG_model_Label" xml:space="preserve"><value>Model</value></data>
   <data name="EffectParam_NvidiaVFX_VFG_model_Option_0" xml:space="preserve"><value>Performance</value></data>
   <data name="EffectParam_NvidiaVFX_VFG_model_Option_1" xml:space="preserve"><value>Balanced</value></data>
+  <data name="EffectParam_NvidiaVFX_VFG_model_Option_2" xml:space="preserve"><value>High</value></data>
   <data name="EffectParam_NvidiaVFX_VFG_multiplier_Label" xml:space="preserve"><value>Frame multiplier</value></data>
   <data name="EffectParam_RTXVideo_RTXVideo_HDR_debanding_Label" xml:space="preserve"><value>Debanding</value></data>
   <data name="EffectParam_RTXVideo_RTXVideo_VSR_category_Label" xml:space="preserve"><value>Category</value></data>
@@ -2490,7 +2491,7 @@ Saved {0}, but {1} could not be saved. Open details to inspect why.</value></dat
   <data name="EffectParam_RTXVideo_RTXVideo_VSR_strength_Description" xml:space="preserve"><value>Selects the processing level for the current category; Streaming offers Medium/Ultra. Switches live; loading a model may cause a brief wait.</value></data>
   <data name="EffectParam_RTXVideo_RTXVideo_Denoise_strength_Description" xml:space="preserve"><value>Selects a denoising level. Start at Medium and adjust the balance of grain reduction and retained detail. Switches live; loading a model may cause a brief wait.</value></data>
   <data name="EffectParam_NvidiaVFX_Upscale_sharpness_Description" xml:space="preserve"><value>Enhances edge definition after upscaling; excessive values can produce halos, while 0 applies scaling alone. Applies live.</value></data>
-  <data name="EffectParam_NvidiaVFX_VFG_model_Description" xml:space="preserve"><value>Performance favors lower processing cost; Balanced uses a more complex model. Switches live; loading a model may cause a brief wait.</value></data>
+  <data name="EffectParam_NvidiaVFX_VFG_model_Description" xml:space="preserve"><value>Performance favors lower processing cost; Balanced uses a more complex model; High uses the highest-complexity model. Switches live; loading a model may cause a brief wait.</value></data>
   <data name="EffectParam_NvidiaVFX_VFG_multiplier_Description" xml:space="preserve"><value>Sets the target output multiplier relative to the base frame rate. Higher multipliers cost more processing; actual output depends on hardware and display pacing. Restart scaling to apply changes.</value></data>
   <data name="EffectParam_NvidiaVFX_VFG_automaticShotDetection_Description" xml:space="preserve"><value>Detects shot changes and reuses the current image at a cut to keep scene transitions clear. Restart scaling to apply changes.</value></data>
   <data name="EffectParam_RTXVideo_RTXVideo_HDR_contrast_Description" xml:space="preserve"><value>Adjusts the contrast between light and dark areas. Applies live.</value></data>
