@@ -169,9 +169,21 @@ int main() {
 	StoredEffect missing{std::string(NVIDIA_VFX_VFG_ID)};
 	assert(missing.parameters.empty());
 	std::vector<StoredEffect> defaultChain{missing};
-	assert(PlanNvidiaVfxExecution(defaultChain,BuildHdrComponentPlan(defaultChain)).settings.model == 1);
+	{
+		const auto defaults = PlanNvidiaVfxExecution(defaultChain,BuildHdrComponentPlan(defaultChain)).settings;
+		assert(defaults.model == 1 && defaults.flowResolution == 0);
+	}
 	for (uint32_t model : { 0u, 1u, 2u, 3u, UINT32_MAX }) {
 		NvidiaVfxFrameGenerationSettings settings; settings.model = model;
 		assert(NvidiaVfxFrameGenerationSettingsValid(settings) == (model <= 2));
+	}
+	for (float flow : { 0.f, 540.f, 720.f, 864.f, 1080.f, 539.f, 1.f }) {
+		const bool valid = flow == 0.f || flow == 540.f || flow == 720.f || flow == 864.f || flow == 1080.f;
+		assert(NvidiaVfxVfgFlowResolutionValid(flow) == valid);
+		StoredEffect effect{std::string(NVIDIA_VFX_VFG_ID),{{"flowResolution",flow},{"multiplier",2.f}}};
+		std::vector<StoredEffect> chain{effect};
+		const auto plan = PlanNvidiaVfxExecution(chain,BuildHdrComponentPlan(chain));
+		assert((plan.error == NvidiaVfxPlanError::None) == valid);
+		if (valid) assert(plan.settings.flowResolution == uint32_t(flow) && plan.settings.model == 1);
 	}
 }

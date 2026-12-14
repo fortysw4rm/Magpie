@@ -4129,7 +4129,8 @@ void Renderer::_BuildEffectParameterRuntimeInfos() noexcept {
 					? EffectParameterRestartReason::FrameGuidance
 					: EffectParameterRestartReason::FrameGeneration;
 			} else if (option.name == NVIDIA_VFX_VFG_ID) {
-				info.applyMode = parameter.name == "model" ? EffectParameterApplyMode::Live : EffectParameterApplyMode::RestartRequired;
+				info.applyMode = parameter.name == "model" || parameter.name == "flowResolution"
+					? EffectParameterApplyMode::Live : EffectParameterApplyMode::RestartRequired;
 				info.restartReason = info.applyMode == EffectParameterApplyMode::Live ? EffectParameterRestartReason::None : EffectParameterRestartReason::FrameGeneration;
 			} else if (IsProxyFrameGenerationEffect(option.name)) {
 				info.restartReason = EffectParameterRestartReason::FrameGeneration;
@@ -4279,11 +4280,18 @@ void Renderer::_ApplyPendingEffectParameters() noexcept {
 			_runtimeEffectOptions[effectIdx] = std::move(candidate);
 			_UpdateFrameRateLimits();
 			succeeded = true;
-		} else if (valid && candidate.name == NVIDIA_VFX_VFG_ID && _nvidiaVfxFrameGenerator && changedNames.size() == 1 && changedNames.front() == "model") {
-			const float model = candidate.parameters.at("model");
+		} else if (valid && candidate.name == NVIDIA_VFX_VFG_ID && _nvidiaVfxFrameGenerator && changedNames.size() == 1 &&
+			(changedNames.front() == "model" || changedNames.front() == "flowResolution")) {
 			ScalingWindow::Get().Options().parameterSession->Applying(true);
-			succeeded = NvidiaVfxVfgModelValid(model) &&
-				_nvidiaVfxFrameGenerator->ApplyModel(_backendResources, _vfxSourceTexture.get(), uint32_t(model));
+			if (changedNames.front() == "model") {
+				const float model = candidate.parameters.at("model");
+				succeeded = NvidiaVfxVfgModelValid(model) &&
+					_nvidiaVfxFrameGenerator->ApplyModel(_backendResources, _vfxSourceTexture.get(), uint32_t(model));
+			} else {
+				const float resolution = candidate.parameters.at("flowResolution");
+				succeeded = NvidiaVfxVfgFlowResolutionValid(resolution) &&
+					_nvidiaVfxFrameGenerator->ApplyFlowResolution(_backendResources, _vfxSourceTexture.get(), uint32_t(resolution));
+			}
 			ScalingWindow::Get().Options().parameterSession->Applying(false, !succeeded);
 			if (succeeded) {
 				_runtimeEffectOptions[effectIdx] = std::move(candidate);

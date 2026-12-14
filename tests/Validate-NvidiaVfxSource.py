@@ -64,7 +64,9 @@ check('Beta4 exact-input/ordinary/coarse policy preserved',policy.replace(' || p
 
 vfg=(root/'src/Effects/NvidiaVFX/VFG.hlsl').read_text(encoding='utf-8-sig')
 check('VFG exposes Performance/Balanced/High with stable 0/1/2 ABI',
-      re.findall(r'^//!OPTION (\d+) (.+)$',vfg,re.M)==[('0','Performance'),('1','Balanced'),('2','High')])
+      re.findall(r'^//!OPTION (\d+) (.+)$',vfg,re.M)==[
+          ('0','Performance'),('1','Balanced'),('2','High'),
+          ('0','Default'),('540','540p'),('720','720p'),('864','864p'),('1080','1080p')])
 check('VFG Balanced remains default',parameters(root/'src/Effects/NvidiaVFX/VFG.hlsl')['model']['default']=='1')
 for language in ['en-US','zh-Hans','zh-Hant']:
     resources=ET.parse(root/f'src/Magpie/Resources.language-{language}.resw')

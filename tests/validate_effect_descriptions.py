@@ -113,7 +113,7 @@ class EffectDescriptionContracts(unittest.TestCase):
     def test_new_parameter_help_is_bilingual_and_reachable(self):
         parameters = {
             r'NvidiaVFX\Upscale': ['sharpness'],
-            r'NvidiaVFX\VFG': ['model', 'multiplier', 'automaticShotDetection'],
+            r'NvidiaVFX\VFG': ['model', 'flowResolution', 'multiplier', 'automaticShotDetection'],
             r'RTXVideo\RTXVideo_VSR': ['category', 'strength'],
             r'RTXVideo\RTXVideo_HDR': ['contrast', 'saturation', 'middleGray', 'peakNits', 'debanding'],
             r'FSR3FG\FSR3_FrameGeneration': ['opticalFlowMethod', 'amdOpticalFlowMode', 'nvidiaOpticalFlowQuality'],

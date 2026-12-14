@@ -75,6 +75,8 @@ inline NvidiaVfxUpscalePlan PlanNvidiaVfxUpscale(NvidiaVfxExtent input,
 struct NvidiaVfxFrameGenerationSettings {
 	uint32_t multiplier = 2;
 	uint32_t model = 1;
+	// 0 leaves FGX_LARGE_FLOW_RESOLUTION unchanged. Other values are short-edge pixels.
+	uint32_t flowResolution = 0;
 	bool automaticShotDetection = true;
 };
 // SDK 1.3.0 NVVFXVIDEOFRAMEGENERATION_MODE: 0 Performance, 1 Balanced, 2 High.
@@ -82,8 +84,14 @@ struct NvidiaVfxFrameGenerationSettings {
 inline bool NvidiaVfxVfgModelValid(float value) noexcept {
 	return std::isfinite(value) && (value == 0.f || value == 1.f || value == 2.f);
 }
+inline bool NvidiaVfxVfgFlowResolutionValid(float value) noexcept {
+	return std::isfinite(value) && (value == 0.f || value == 540.f || value == 720.f ||
+		value == 864.f || value == 1080.f);
+}
 inline bool NvidiaVfxFrameGenerationSettingsValid(const NvidiaVfxFrameGenerationSettings& value) noexcept {
-	return value.multiplier >= 2 && value.multiplier <= 8 && NvidiaVfxVfgModelValid(float(value.model));
+	return value.multiplier >= 2 && value.multiplier <= 8 &&
+		NvidiaVfxVfgModelValid(float(value.model)) &&
+		NvidiaVfxVfgFlowResolutionValid(float(value.flowResolution));
 }
 
 } // namespace Magpie

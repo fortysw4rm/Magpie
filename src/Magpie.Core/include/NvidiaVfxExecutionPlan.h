@@ -37,6 +37,15 @@ template<class Effects> NvidiaVfxExecutionPlan PlanNvidiaVfxExecution(const Effe
 		};
 		plan.settings.multiplier = uint32_t(read("multiplier", 2, 2, 8));
 		plan.settings.model = uint32_t(read("model", 1, 0, 2));
+		{
+			const auto it = effects[i].parameters.find("flowResolution");
+			const float flow = it == effects[i].parameters.end() ? 0.f : it->second;
+			if (!NvidiaVfxVfgFlowResolutionValid(flow)) {
+				plan.error = NvidiaVfxPlanError::InvalidSettings; plan.errorIndex = i;
+			} else {
+				plan.settings.flowResolution = uint32_t(flow);
+			}
+		}
 		if (!NvidiaVfxFrameGenerationSettingsValid(plan.settings)) {
 			plan.error = NvidiaVfxPlanError::InvalidSettings; plan.errorIndex = i;
 		}
