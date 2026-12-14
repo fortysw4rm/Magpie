@@ -66,6 +66,42 @@ msbuildProperties = (
     f"OutDir={os.getcwd()}\\publish\\{args.platform}\\;"
     f"CommitId={commitId}{versionNumProps}{versionStrProp}"
 )
+if args.platform == "x64":
+    dependencies = os.path.normpath(os.path.join(os.getcwd(), "..", "dependencies"))
+    featureProperties = []
+
+    def add_feature(*items):
+        featureProperties.extend(items)
+
+    vfxSdkDir = os.path.join(
+        dependencies, "NVIDIA-VFX-SDK-1.3.0.0-windows-x64", "core", "VideoFX")
+    if os.path.isfile(os.path.join(vfxSdkDir, "videofx_version.h")):
+        add_feature("EnableNvidiaVfx=true", f"VFXSdkDir={vfxSdkDir}", "EnableRTXVideoDenoise=true")
+    dlssSdkDir = os.path.join(dependencies, "DLSS")
+    if os.path.isfile(os.path.join(dlssSdkDir, "lib", "Windows_x86_64", "x64", "nvsdk_ngx_s.lib")):
+        add_feature(
+            f"DLSSSdkDir={dlssSdkDir}", "EnableDLSSSR=true", "EnableDLSSZeroMV=true",
+            "EnableDLSSFrameGeneration=true", "EnableDLSSNR=true")
+    fsr3SdkDir = os.path.join(dependencies, "FSR-SDK-v2.3.0")
+    if os.path.isfile(os.path.join(
+            fsr3SdkDir, "Kits", "FidelityFX", "framegeneration", "include", "ffx_framegeneration.h")):
+        add_feature(
+            f"FSR3SdkDir={fsr3SdkDir}", "EnableFSR3ZeroMV=true",
+            "EnableFSR3FrameGeneration=true", "EnableAmdOpticalFlow=true")
+    fsr2SdkDir = os.path.join(dependencies, "FSR2-DX11-source")
+    if os.path.isfile(os.path.join(fsr2SdkDir, "src", "ffx-fsr2-api", "ffx_fsr2.h")):
+        add_feature(
+            f"FSR2SdkDir={fsr2SdkDir}", f"FSR2RuntimeDir={os.path.join(fsr2SdkDir, 'bin')}",
+            "EnableFSR2ZeroMV=true")
+    xessSdkDir = os.path.join(dependencies, "XeSS-SDK-3.0.1")
+    if os.path.isfile(os.path.join(xessSdkDir, "inc", "xess", "xess.h")):
+        add_feature(
+            f"XeSSSdkDir={xessSdkDir}", "EnableXeSSZeroMV=true", "EnableXeSSFrameGeneration=true")
+    opticalSdkDir = os.path.join(dependencies, "NVIDIAOpticalFlowSDK")
+    if os.path.isfile(os.path.join(opticalSdkDir, "nvOpticalFlowD3D12.h")):
+        add_feature(f"NvidiaOpticalFlowSdkDir={opticalSdkDir}", "EnableNvidiaOpticalFlow=true")
+    if featureProperties:
+        msbuildProperties += ";" + ";".join(featureProperties)
 p = subprocess.run(
     [msbuildPath, "Magpie.slnx", "-m", "-t:Rebuild", "-restore", msbuildProperties]
 )

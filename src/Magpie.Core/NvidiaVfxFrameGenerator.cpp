@@ -4,6 +4,7 @@
 #include "DeviceResources.h"
 #include "DirectXHelper.h"
 #include "Logger.h"
+#include <stdlib.h>
 #ifdef MP_ENABLE_NVIDIA_VFX
 #include <nvVFXVideoFrameGeneration.h>
 #endif
@@ -139,10 +140,53 @@ struct NvidiaVfxFrameGenerator::Impl {};
 
 NvidiaVfxFrameGenerator::NvidiaVfxFrameGenerator() = default;
 NvidiaVfxFrameGenerator::~NvidiaVfxFrameGenerator() = default;
+#ifdef MP_ENABLE_NVIDIA_VFX
+// The VFG DLL imports ucrtbase!getenv and reads FGX_LARGE_FLOW_RESOLUTION when
+// the effect is loaded (NvVFX_Load), not on each run. HybridCRT's _wputenv_s
+// updates that shared UCRT table; SetEnvironmentVariableW updates the process
+// block. 0 restores the value captured before the first override.
+static void ApplyNvidiaVfxVfgFlowResolution(uint32_t resolution) noexcept {
+	constexpr wchar_t name[] = L"FGX_LARGE_FLOW_RESOLUTION";
+	struct State {
+		bool captured = false;
+		bool had = false;
+		bool overridden = false;
+		wchar_t original[64]{};
+	};
+	static State state;
+	if (!state.captured) {
+		const DWORD length = GetEnvironmentVariableW(name, state.original, 64);
+		state.had = length > 0 && length < 64;
+		state.captured = true;
+	}
+	const auto publish = [&](const wchar_t* value, bool present) noexcept {
+		SetEnvironmentVariableW(name, present ? value : nullptr);
+		_wputenv_s(name, present ? value : L"");
+	};
+	if (resolution == 0) {
+		if (!state.overridden) return;
+		publish(state.original, state.had);
+		state.overridden = false;
+		return;
+	}
+	const wchar_t* text = resolution == 540 ? L"540" : resolution == 720 ? L"720" :
+		resolution == 864 ? L"864" : resolution == 1080 ? L"1080" : nullptr;
+	if (!text) return;
+	publish(text, true);
+	state.overridden = true;
+}
+#endif
 bool NvidiaVfxFrameGenerator::Initialize(DeviceResources& resources, ID3D11Texture2D* input,
 	const NvidiaVfxFrameGenerationSettings& settings) noexcept {
 #ifdef MP_ENABLE_NVIDIA_VFX
 	if (!input || !NvidiaVfxFrameGenerationSettingsValid(settings)) return false;
+	// A failed load must not leave the process environment on the rejected value.
+	struct RestoreFlowEnv {
+		uint32_t previous;
+		bool commit = false;
+		~RestoreFlowEnv() noexcept { if (!commit) ApplyNvidiaVfxVfgFlowResolution(previous); }
+	} restore{ _settings.flowResolution };
+	ApplyNvidiaVfxVfgFlowResolution(settings.flowResolution);
 	D3D11_TEXTURE2D_DESC td{}; input->GetDesc(&td);
 	if ((td.Format != DXGI_FORMAT_R8G8B8A8_UNORM && td.Format != DXGI_FORMAT_B8G8R8A8_UNORM) || td.SampleDesc.Count != 1) {
 		Logger::Get().Error("Nvidia VFX VFG requires an SDR 8-bit stage; add HDR -> SDR before it"); return false;
@@ -188,6 +232,7 @@ bool NvidiaVfxFrameGenerator::Initialize(DeviceResources& resources, ID3D11Textu
 		if (!candidate->generated[i]) return false;
 	}
 	_impl = std::move(candidate); _settings = settings;
+	restore.commit = true;
 	return true;
 #else
 	(void)resources; (void)input; (void)settings;
@@ -328,6 +373,11 @@ NvidiaVfxFrameMeasurements NvidiaVfxFrameGenerator::TakeMeasurements() noexcept 
 bool NvidiaVfxFrameGenerator::ApplyModel(DeviceResources& resources, ID3D11Texture2D* input, uint32_t model) noexcept {
 	if (!NvidiaVfxVfgModelValid(float(model))) return false;
 	auto settings = _settings; settings.model = model;
+	return Initialize(resources, input, settings);
+}
+bool NvidiaVfxFrameGenerator::ApplyFlowResolution(DeviceResources& resources, ID3D11Texture2D* input, uint32_t resolution) noexcept {
+	if (!NvidiaVfxVfgFlowResolutionValid(float(resolution))) return false;
+	auto settings = _settings; settings.flowResolution = resolution;
 	return Initialize(resources, input, settings);
 }
 void NvidiaVfxFrameGenerator::RequestHistoryReset() noexcept {

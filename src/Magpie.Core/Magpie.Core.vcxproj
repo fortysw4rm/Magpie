@@ -345,9 +345,11 @@
     <ClCompile Include="NvidiaVfxFrameGenerator.cpp" />
     <ClCompile Include="$(VFXProxyDir)\NVVideoEffectsProxy.cpp" Condition="($(EnableRTXVideoDenoise) Or $(EnableNvidiaVfx)) And '$(Platform)' == 'x64'">
       <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <TreatWarningAsError>false</TreatWarningAsError>
     </ClCompile>
     <ClCompile Include="$(VFXProxyDir)\nvCVImageProxy.cpp" Condition="($(EnableRTXVideoDenoise) Or $(EnableNvidiaVfx)) And '$(Platform)' == 'x64'">
       <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <TreatWarningAsError>false</TreatWarningAsError>
     </ClCompile>
     <ClCompile Include="$(FSR3SdkDir)\Kits\FidelityFX\api\internal\ffx_assert.cpp" Condition="$(EnableAmdOpticalFlow) And '$(Platform)' == 'x64'">
       <PrecompiledHeader>NotUsing</PrecompiledHeader>

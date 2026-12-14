@@ -61,7 +61,7 @@ class EffectDescriptionContracts(unittest.TestCase):
         source = read('src/Magpie.Core/include/NvidiaVfxExecutionPlan.h')
         body = source.split('inline bool NvidiaVfxPostEffectSupported', 1)[1].split('\n}', 1)[0]
         ids = set(literal_ids(body))
-        self.assertEqual(ids, {'Bicubic', 'Bilinear', r'CAS\CAS', r'FSR\FSR_RCAS'})
+        self.assertEqual(ids, {'Bicubic', 'Bilinear', r'CAS\CAS', r'FSR\FSR_RCAS', r'Color\SDR_to_HDR'})
         self.assertLessEqual(ids, set(self.effects['en-US']))
         # The native test exercises admission/rejection after the TrueHDR
         # boundary. This cross-file check catches misspelled installed IDs.
@@ -92,7 +92,7 @@ class EffectDescriptionContracts(unittest.TestCase):
         for path in ('README.md', 'README_ZH.md'):
             self.assertIn('docs/Built-in%20effects.md#current-branch-setup', read(path))
         self.assertIn('effects/FSR3FG.md#compatible-effect-list', read('docs/Built-in effects.md'))
-        self.assertIn('Balanced/Preset J', read('docs/Built-in effects.md'))
+        self.assertIn('Balanced/Preset K', read('docs/Built-in effects.md'))
 
     def test_current_names_and_legacy_search_aliases(self):
         def normalize(text):
@@ -113,7 +113,7 @@ class EffectDescriptionContracts(unittest.TestCase):
     def test_new_parameter_help_is_bilingual_and_reachable(self):
         parameters = {
             r'NvidiaVFX\Upscale': ['sharpness'],
-            r'NvidiaVFX\VFG': ['model', 'multiplier', 'automaticShotDetection'],
+            r'NvidiaVFX\VFG': ['model', 'flowResolution', 'multiplier', 'automaticShotDetection'],
             r'RTXVideo\RTXVideo_VSR': ['category', 'strength'],
             r'RTXVideo\RTXVideo_HDR': ['contrast', 'saturation', 'middleGray', 'peakNits', 'debanding'],
             r'FSR3FG\FSR3_FrameGeneration': ['opticalFlowMethod', 'amdOpticalFlowMode', 'nvidiaOpticalFlowQuality'],

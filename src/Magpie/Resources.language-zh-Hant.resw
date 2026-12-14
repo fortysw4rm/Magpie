@@ -2156,6 +2156,13 @@
 已儲存 {0}，但 {1} 儲存失敗。請開啟詳細資料查看原因。</value></data>
   <data name="EffectParam_NvidiaVFX_VFG_model_Option_0" xml:space="preserve"><value>效能</value></data>
   <data name="EffectParam_NvidiaVFX_VFG_model_Option_1" xml:space="preserve"><value>均衡</value></data>
+  <data name="EffectParam_NvidiaVFX_VFG_model_Option_2" xml:space="preserve"><value>高</value></data>
+  <data name="EffectParam_NvidiaVFX_VFG_flowResolution_Label" xml:space="preserve"><value>光流解析度</value></data>
+  <data name="EffectParam_NvidiaVFX_VFG_flowResolution_Option_0" xml:space="preserve"><value>預設</value></data>
+  <data name="EffectParam_NvidiaVFX_VFG_flowResolution_Option_540" xml:space="preserve"><value>540p</value></data>
+  <data name="EffectParam_NvidiaVFX_VFG_flowResolution_Option_720" xml:space="preserve"><value>720p</value></data>
+  <data name="EffectParam_NvidiaVFX_VFG_flowResolution_Option_864" xml:space="preserve"><value>864p</value></data>
+  <data name="EffectParam_NvidiaVFX_VFG_flowResolution_Option_1080" xml:space="preserve"><value>1080p</value></data>
   <data name="FrameRefresh_Mode.Header" xml:space="preserve"><value>設定模式</value></data>
   <data name="FrameRefresh_Mode.Description" xml:space="preserve"><value>簡單模式統一管理其餘更新設定。模式全域記憶，重新啟用縮放後生效。</value></data>
   <data name="FrameRefresh_Mode_Input.[using:Windows.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>設定模式</value></data>
@@ -2997,7 +3004,8 @@
   <data name="EffectParam_RTXVideo_RTXVideo_VSR_strength_Description" xml:space="preserve"><value>選擇當前分類的處理等級；串流提供中／極高檔。可即時切換，切換時可能短暫等待模型載入。</value></data>
   <data name="EffectParam_RTXVideo_RTXVideo_Denoise_strength_Description" xml:space="preserve"><value>選擇降噪處理等級，從中檔開始調節顆粒與細節的保留程度。可即時切換，切換時可能短暫等待模型載入。</value></data>
   <data name="EffectParam_NvidiaVFX_Upscale_sharpness_Description" xml:space="preserve"><value>增強放大后的邊緣清晰度；過高時容易產生邊緣光圈，0 為純放大。可即時調整。</value></data>
-  <data name="EffectParam_NvidiaVFX_VFG_model_Description" xml:space="preserve"><value>性能檔側重較低計算開銷，均衡檔使用更復雜的模型。可即時切換，切換時可能短暫等待模型載入。</value></data>
+  <data name="EffectParam_NvidiaVFX_VFG_model_Description" xml:space="preserve"><value>性能檔側重較低計算開銷，均衡檔使用更復雜的模型，高檔使用最高複雜度模型。可即時切換，切換時可能短暫等待模型載入。</value></data>
+  <data name="EffectParam_NvidiaVFX_VFG_flowResolution_Description" xml:space="preserve"><value>內部運動光流的短邊解析度。預設不改 FGX_LARGE_FLOW_RESOLUTION。切換時重新載入 VFG。</value></data>
   <data name="EffectParam_NvidiaVFX_VFG_multiplier_Description" xml:space="preserve"><value>設置相對基礎幀率的目標輸出倍率；較高倍率增加處理開銷，實際輸出受硬體與顯示節奏影響。修改后需重新啟動縮放。</value></data>
   <data name="EffectParam_NvidiaVFX_VFG_automaticShotDetection_Description" xml:space="preserve"><value>識別鏡頭切換，切換時沿用當前畫面，以保持場景過渡清楚。修改后需重新啟動縮放。</value></data>
   <data name="EffectParam_RTXVideo_RTXVideo_HDR_contrast_Description" xml:space="preserve"><value>調整亮部與暗部的明暗對比。可即時調整。</value></data>

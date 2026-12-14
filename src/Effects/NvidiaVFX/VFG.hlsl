@@ -16,7 +16,18 @@ int multiplier;
 //!DEFAULT 1
 //!OPTION 0 Performance
 //!OPTION 1 Balanced
+//!OPTION 2 High
 int model;
+
+//!PARAMETER
+//!LABEL Flow Resolution
+//!DEFAULT 0
+//!OPTION 0 Default
+//!OPTION 540 540p
+//!OPTION 720 720p
+//!OPTION 864 864p
+//!OPTION 1080 1080p
+int flowResolution;
 
 //!PARAMETER
 //!LABEL Automatic shot detection

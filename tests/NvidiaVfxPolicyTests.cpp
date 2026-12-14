@@ -3,6 +3,7 @@
 #include <array>
 #include <string>
 #include <cassert>
+#include <cmath>
 #include <limits>
 #include <map>
 #include <vector>
@@ -147,36 +148,42 @@ int main() {
 	unsafe[0].parameters["multiplier"]=std::numeric_limits<float>::quiet_NaN();
 	assert(PlanNvidiaVfxExecution(unsafe,BuildHdrComponentPlan(unsafe)).error==NvidiaVfxPlanError::InvalidSettings);
 
-	// Retired High migrates at persistence boundaries, not inside the execution
-	// plan. Reject direct legacy/invalid runtime requests; preserve other effects.
+	// 0 Performance, 1 Balanced, 2 High. High is stored as 2 at any multiplier.
 	for (float value : { 0.f, 1.f, 2.f, -1.f, 3.f, .5f, 1.5f,
 		std::numeric_limits<float>::infinity(), std::numeric_limits<float>::quiet_NaN() }) {
-		StoredEffect effect{std::string(NVIDIA_VFX_VFG_ID),{{"model",value},{"multiplier",4.f},{"duplicateFrameFiltering",0.f}}};
-		assert(NvidiaVfxVfgModelValid(value) == (value == 0.f || value == 1.f));
+		const bool valid = value == 0.f || value == 1.f || value == 2.f;
+		StoredEffect effect{std::string(NVIDIA_VFX_VFG_ID),{{"model",value},{"multiplier",2.f},{"duplicateFrameFiltering",0.f}}};
+		assert(NvidiaVfxVfgModelValid(value) == valid);
 		std::vector<StoredEffect> chain{effect};
-		assert((PlanNvidiaVfxExecution(chain,BuildHdrComponentPlan(chain)).error == NvidiaVfxPlanError::None) == NvidiaVfxVfgModelValid(value));
-		const bool migrated = MigrateNvidiaVfxVfgModel(effect);
-		assert(migrated == (value == 2.f));
-		assert(!MigrateNvidiaVfxVfgModel(effect));
-		assert(effect.parameters.at("multiplier") == 4.f && effect.parameters.at("duplicateFrameFiltering") == 0.f);
-		if (migrated) {
-			assert(effect.parameters.at("model") == 1.f);
-			chain[0] = effect;
-			assert(PlanNvidiaVfxExecution(chain,BuildHdrComponentPlan(chain)).settings.model == 1);
-		}
+		const auto plan = PlanNvidiaVfxExecution(chain,BuildHdrComponentPlan(chain));
+		assert((plan.error == NvidiaVfxPlanError::None) == valid);
+		const float stored = effect.parameters.at("model");
+		assert(std::isnan(value) ? std::isnan(stored) : stored == value);
+		assert(effect.parameters.at("multiplier") == 2.f && effect.parameters.at("duplicateFrameFiltering") == 0.f);
+		if (valid) assert(plan.settings.model == uint32_t(value) && plan.settings.multiplier == 2);
+	}
+	for (uint32_t multiplier : { 2u, 4u, 8u }) {
+		NvidiaVfxFrameGenerationSettings high; high.multiplier = multiplier; high.model = 2;
+		assert(NvidiaVfxFrameGenerationSettingsValid(high));
 	}
 	StoredEffect missing{std::string(NVIDIA_VFX_VFG_ID)};
-	assert(!MigrateNvidiaVfxVfgModel(missing) && missing.parameters.empty());
+	assert(missing.parameters.empty());
 	std::vector<StoredEffect> defaultChain{missing};
-	assert(PlanNvidiaVfxExecution(defaultChain,BuildHdrComponentPlan(defaultChain)).settings.model == 1);
-	StoredEffect other{"ThirdParty\\VFG",{{"model",2.f}}};
-	assert(!MigrateNvidiaVfxVfgModel(other) && other.parameters.at("model") == 2.f);
-	struct WideEffect { std::wstring name; std::map<std::wstring,float> parameters; };
-	WideEffect stored{L"NvidiaVFX\\VFG",{{L"model",2.f},{L"multiplier",8.f}}};
-	assert(MigrateNvidiaVfxVfgModel(stored) && stored.parameters.at(L"model") == 1.f);
-	assert(!MigrateNvidiaVfxVfgModel(stored) && stored.parameters.at(L"multiplier") == 8.f);
+	{
+		const auto defaults = PlanNvidiaVfxExecution(defaultChain,BuildHdrComponentPlan(defaultChain)).settings;
+		assert(defaults.model == 1 && defaults.flowResolution == 0);
+	}
 	for (uint32_t model : { 0u, 1u, 2u, 3u, UINT32_MAX }) {
 		NvidiaVfxFrameGenerationSettings settings; settings.model = model;
-		assert(NvidiaVfxFrameGenerationSettingsValid(settings) == (model <= 1));
+		assert(NvidiaVfxFrameGenerationSettingsValid(settings) == (model <= 2));
+	}
+	for (float flow : { 0.f, 540.f, 720.f, 864.f, 1080.f, 539.f, 1.f }) {
+		const bool valid = flow == 0.f || flow == 540.f || flow == 720.f || flow == 864.f || flow == 1080.f;
+		assert(NvidiaVfxVfgFlowResolutionValid(flow) == valid);
+		StoredEffect effect{std::string(NVIDIA_VFX_VFG_ID),{{"flowResolution",flow},{"multiplier",2.f}}};
+		std::vector<StoredEffect> chain{effect};
+		const auto plan = PlanNvidiaVfxExecution(chain,BuildHdrComponentPlan(chain));
+		assert((plan.error == NvidiaVfxPlanError::None) == valid);
+		if (valid) assert(plan.settings.flowResolution == uint32_t(flow) && plan.settings.model == 1);
 	}
 }
