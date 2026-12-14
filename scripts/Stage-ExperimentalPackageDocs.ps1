@@ -21,4 +21,41 @@ foreach ($source in $copies.Keys) {
 }
 Get-ChildItem -LiteralPath $package -File | Where-Object { $_.Extension -in '.exp', '.lib', '.pdb', '.map' } |
     Remove-Item -Force
+$version = (Get-Content -LiteralPath (Join-Path $root 'version.json') -Raw | ConvertFrom-Json).version
+$commit = (& git -C $root rev-parse HEAD).Trim()
+$files = @(Get-ChildItem -LiteralPath $package -Recurse -File | ForEach-Object {
+    [ordered]@{
+        path = $_.FullName.Substring($package.Length).TrimStart('\','/').Replace('\','/')
+        bytes = $_.Length
+        sha256 = (Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash.ToLower()
+    }
+} | Sort-Object { $_.path })
+$manifest = [ordered]@{
+    schemaVersion = 1
+    package = 'Magpie-Experimental-x64'
+    version = $version
+    commit = $commit
+    configuration = 'Release'
+    platform = 'x64'
+    featureOptions = [ordered]@{
+        EnableDLSSZeroMV = $true
+        EnableDLSSSR = $true
+        EnableDLSSFrameGeneration = $true
+        EnableDLSSNR = $true
+        EnableNvidiaOpticalFlow = $true
+        EnableFSR2ZeroMV = $true
+        EnableFSR3ZeroMV = $true
+        EnableFSR3FrameGeneration = $true
+        EnableAmdOpticalFlow = $true
+        EnableXeSSZeroMV = $true
+        EnableXeSSFrameGeneration = $true
+        EnableRTXVideoDenoise = $true
+        EnableNvidiaVfx = $true
+        EnableNvidiaVfxAsync = $true
+        EnableNvidiaVfxCudaHandoff = $true
+        NvidiaVfxRuntimeLayout = 'Minimal'
+    }
+    files = $files
+}
+$manifest | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath (Join-Path $package 'build-manifest.json') -Encoding utf8
 Write-Output "Experimental package docs staged: $package"
