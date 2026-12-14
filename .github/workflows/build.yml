@@ -56,6 +56,10 @@ jobs:
         path: ~/.conan2/p
         key: Conan-${{ env.CONAN_VERSION }}-${{ hashFiles('src/**/conanfile.py', 'src/**/conanfile.txt', 'src/_ConanDeps/*.profile', 'conan-locks/*.lock') }}-${{ matrix.compiler }}-${{ matrix.platform }}
 
+    - name: Fetch NVIDIA VFX build inputs
+      if: matrix.platform == 'x64'
+      run: ./scripts/Fetch-NvidiaVfxBuildInputs.ps1
+
     - name: Build
       if: github.ref != 'refs/heads/dev' && github.ref != 'refs/heads/main'
       run: python scripts/publish.py --compiler=${{ matrix.compiler }} --platform=${{ matrix.platform }}

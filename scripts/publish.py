@@ -66,6 +66,11 @@ msbuildProperties = (
     f"OutDir={os.getcwd()}\\publish\\{args.platform}\\;"
     f"CommitId={commitId}{versionNumProps}{versionStrProp}"
 )
+vfxSdkDir = os.path.normpath(os.path.join(
+    os.getcwd(), "..", "dependencies",
+    "NVIDIA-VFX-SDK-1.3.0.0-windows-x64", "core", "VideoFX"))
+if args.platform == "x64" and os.path.isfile(os.path.join(vfxSdkDir, "videofx_version.h")):
+    msbuildProperties += f";EnableNvidiaVfx=true;VFXSdkDir={vfxSdkDir}"
 p = subprocess.run(
     [msbuildPath, "Magpie.slnx", "-m", "-t:Rebuild", "-restore", msbuildProperties]
 )
