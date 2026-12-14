@@ -428,7 +428,7 @@
       "level": "situational",
       "source": {
         "path": "src/Effects/ACNet.hlsl",
-        "sha256": "b56b30e4c3fd6c59a5afeb5ce92f0f59335f69d5bbfc12c2c83631092c6f808c",
+        "sha256": "41edb892726f85e6f3cc4c61fdd0326e319671fb86043c51f93179c037c39550",
         "output": {
           "WIDTH": "INPUT_WIDTH * 2",
           "HEIGHT": "INPUT_HEIGHT * 2"
@@ -487,7 +487,7 @@
       "level": "situational",
       "source": {
         "path": "src/Effects/Anime4K/Anime4K_3D_AA_Upscale_US.hlsl",
-        "sha256": "c3e862981db53d9d49f897865db9392f1319ffb69de4ba143fc1ae665ed4ee98",
+        "sha256": "33267e463b64b745455de215f6bedd56042431b62f9ae67abdc0088402755d46",
         "output": {
           "WIDTH": "INPUT_WIDTH * 2",
           "HEIGHT": "INPUT_HEIGHT * 2"
@@ -547,7 +547,7 @@
       "level": "situational",
       "source": {
         "path": "src/Effects/Anime4K/Anime4K_3D_Upscale_US.hlsl",
-        "sha256": "3f9c554a571b6e29bf3f1b8ab362da8ce3744881af80bd8f9ca0d38b80de9d99",
+        "sha256": "e0a400c06ec5422800b854c42ea2053dc091ee8f93c0b6e7c15ff7ee92fc9eee",
         "output": {
           "WIDTH": "INPUT_WIDTH * 2",
           "HEIGHT": "INPUT_HEIGHT * 2"
@@ -607,7 +607,7 @@
       "level": "situational",
       "source": {
         "path": "src/Effects/Anime4K/Anime4K_Denoise_Bilateral_Mean.hlsl",
-        "sha256": "9daba5291bd8c3662bab9e84674e60f761673f91fbd2693cda53ad4a2966351c",
+        "sha256": "6ebae9a21b77e21208acaad60bf4ade6ab00e5928cf0c96b9ac0e8e3745e2e9f",
         "output": {
           "WIDTH": "INPUT_WIDTH",
           "HEIGHT": "INPUT_HEIGHT"
@@ -676,7 +676,7 @@
       "level": "situational",
       "source": {
         "path": "src/Effects/Anime4K/Anime4K_Denoise_Bilateral_Median.hlsl",
-        "sha256": "a39302c0cad4b0346707d2eeae12555297922526b502a38a4c3fd178438fa365",
+        "sha256": "34be29bc850b76739a8142ae116e4a7ce030c8b06b5defb45363a11ebe903fb4",
         "output": {
           "WIDTH": "INPUT_WIDTH",
           "HEIGHT": "INPUT_HEIGHT"
@@ -745,7 +745,7 @@
       "level": "situational",
       "source": {
         "path": "src/Effects/Anime4K/Anime4K_Denoise_Bilateral_Mode.hlsl",
-        "sha256": "9196155b62c0f801998273431e53d67353814f51292271856e59efddd447a3ec",
+        "sha256": "c4d238ece069ff42214a7afad46df177597429e69f9f43eddcb31735fe9f96e7",
         "output": {
           "WIDTH": "INPUT_WIDTH",
           "HEIGHT": "INPUT_HEIGHT"
@@ -814,7 +814,7 @@
       "level": "situational",
       "source": {
         "path": "src/Effects/Anime4K/Anime4K_Restore_L.hlsl",
-        "sha256": "c9a05b0e144c0043515616981d90daffb46940d0e48887e38fe6e7ad7f04455f",
+        "sha256": "2419e06a14473b3897980bfcc33fd43d503bb9a4c68d5799476e5b18c8d92561",
         "output": {
           "WIDTH": "INPUT_WIDTH",
           "HEIGHT": "INPUT_HEIGHT"
@@ -874,7 +874,7 @@
       "level": "situational",
       "source": {
         "path": "src/Effects/Anime4K/Anime4K_Restore_M.hlsl",
-        "sha256": "489ca60e8ae44fd272e8a843d140769d98cab9e54cefb8aa0f77911e0b4edb0c",
+        "sha256": "74128adcf449befa1166025877473bc0e151de3e15a0f63851dd2ddb9588f269",
         "output": {
           "WIDTH": "INPUT_WIDTH",
           "HEIGHT": "INPUT_HEIGHT"
@@ -934,7 +934,7 @@
       "level": "situational",
       "source": {
         "path": "src/Effects/Anime4K/Anime4K_Restore_S.hlsl",
-        "sha256": "7607e9328ecbc658fdbda873bf312ebd583df71868eb29eaf92aa65f0183b296",
+        "sha256": "9af0664201860e0f4e52567263522e9604cc9f16a376a1b5c3df8339eb6d3e21",
         "output": {
           "WIDTH": "INPUT_WIDTH",
           "HEIGHT": "INPUT_HEIGHT"
@@ -994,7 +994,7 @@
       "level": "situational",
       "source": {
         "path": "src/Effects/Anime4K/Anime4K_Restore_Soft_L.hlsl",
-        "sha256": "8be4e85deeff850e693a65e6a96281b87078b28b5671f18a3756153ff9d233f2",
+        "sha256": "b94d38a185e95150cbea4cc62aee61a8bffff79c2e24c84c35ea2a9f3ba02c86",
         "output": {
           "WIDTH": "INPUT_WIDTH",
           "HEIGHT": "INPUT_HEIGHT"
@@ -1054,7 +1054,7 @@
       "level": "situational",
       "source": {
         "path": "src/Effects/Anime4K/Anime4K_Restore_Soft_M.hlsl",
-        "sha256": "1734c59bdeb6e93ba8e5cfc5a9756df7b093dfae421f77654958fd6fa34d4368",
+        "sha256": "da441e4de7554bf263e2fce3f5f1b87e616366d832bcddc68ca09c4781ff2988",
         "output": {
           "WIDTH": "INPUT_WIDTH",
           "HEIGHT": "INPUT_HEIGHT"
@@ -1114,7 +1114,7 @@
       "level": "situational",
       "source": {
         "path": "src/Effects/Anime4K/Anime4K_Restore_Soft_S.hlsl",
-        "sha256": "9b054421b47f9a26489ab93c73b32b5c2285e697df498262d06681cb2b1d02ec",
+        "sha256": "34681645347aa78575684696e36a02854c7b4e87c44d31f6b0690916745570ec",
         "output": {
           "WIDTH": "INPUT_WIDTH",
           "HEIGHT": "INPUT_HEIGHT"
@@ -1174,7 +1174,7 @@
       "level": "situational",
       "source": {
         "path": "src/Effects/Anime4K/Anime4K_Restore_Soft_UL.hlsl",
-        "sha256": "141b7ed8d259443b1a7aefaa0cfeb7c7b7ad2f80e09e4d9206ebfbccaa441250",
+        "sha256": "67955ff507dc560dee464e34c560c804785b4ead576349d4184ba67f3b7c8127",
         "output": {
           "WIDTH": "INPUT_WIDTH",
           "HEIGHT": "INPUT_HEIGHT"
@@ -1235,7 +1235,7 @@
       "level": "situational",
       "source": {
         "path": "src/Effects/Anime4K/Anime4K_Restore_Soft_VL.hlsl",
-        "sha256": "620275e7b18b63558a91f2b3477dc27fc591194dc5ab5a3566ec0ea1ede642b6",
+        "sha256": "70e8fd7c497147b851bd7c51e801251ccdb6215d122e0534dc5782056b132d62",
         "output": {
           "WIDTH": "INPUT_WIDTH",
           "HEIGHT": "INPUT_HEIGHT"
@@ -1296,7 +1296,7 @@
       "level": "situational",
       "source": {
         "path": "src/Effects/Anime4K/Anime4K_Restore_UL.hlsl",
-        "sha256": "f92c696c62fba2fe20726dd658619c647a4e791f81b24061c206ffbe65c6c328",
+        "sha256": "fae6630ad96b06ae19de72fc74811dc4d8006df36852e6a6d1b371a0f142bbfc",
         "output": {
           "WIDTH": "INPUT_WIDTH",
           "HEIGHT": "INPUT_HEIGHT"
@@ -1357,7 +1357,7 @@
       "level": "situational",
       "source": {
         "path": "src/Effects/Anime4K/Anime4K_Restore_VL.hlsl",
-        "sha256": "52ef93eb9006ef1dce117d5f16adb124c2f288583e191f280cc0ce34785aa93d",
+        "sha256": "c51a25e11b066d16611f93ee0fe2329306a4411ae8f14ca3f6e871e27dbe78cc",
         "output": {
           "WIDTH": "INPUT_WIDTH",
           "HEIGHT": "INPUT_HEIGHT"
@@ -1418,7 +1418,7 @@
       "level": "situational",
       "source": {
         "path": "src/Effects/Anime4K/Anime4K_Thin_HQ.hlsl",
-        "sha256": "16e84d2435fb3ed3b779c3874e3ec2c1222c8a728cda8451e6933e1aff3c46a8",
+        "sha256": "f493b9e7f758d0896d69f91d6183e0348f243a009ae1d56d821e41753e39951d",
         "output": {
           "WIDTH": "INPUT_WIDTH",
           "HEIGHT": "INPUT_HEIGHT"
@@ -1498,7 +1498,7 @@
       "level": "situational",
       "source": {
         "path": "src/Effects/Anime4K/Anime4K_Upscale_Denoise_L.hlsl",
-        "sha256": "8b63a3c94aa643f62aee8804776c3eeb2ec7f7cfb83e3c3c2e8db835eee76e53",
+        "sha256": "9f1e62a8d1fac368a530fe329ca80a6e65a61b29ee9f2205c4ee15eed1a54325",
         "output": {
           "WIDTH": "INPUT_WIDTH * 2",
           "HEIGHT": "INPUT_HEIGHT * 2"
@@ -1559,7 +1559,7 @@
       "level": "situational",
       "source": {
         "path": "src/Effects/Anime4K/Anime4K_Upscale_Denoise_S.hlsl",
-        "sha256": "aede6c9e51f9bd1921c33c419aee99ad2aa00d43685b122354e0b87be265b220",
+        "sha256": "b34c810aebcc56c81ab004b6e4e063a4105d8018a08e539b3ff79c4e40ccc305",
         "output": {
           "WIDTH": "INPUT_WIDTH * 2",
           "HEIGHT": "INPUT_HEIGHT * 2"
@@ -1620,7 +1620,7 @@
       "level": "situational",
       "source": {
         "path": "src/Effects/Anime4K/Anime4K_Upscale_Denoise_UL.hlsl",
-        "sha256": "986ef645bbed1bf5c24ce39f9e6b6c8de4012cf71b9cc01919f40459269dd8d6",
+        "sha256": "256cadf9f9dae003f3563b95ba6f877af328b36e2c19f8a5e3524b7cd3c4b75a",
         "output": {
           "WIDTH": "INPUT_WIDTH * 2",
           "HEIGHT": "INPUT_HEIGHT * 2"
@@ -1682,7 +1682,7 @@
       "level": "situational",
       "source": {
         "path": "src/Effects/Anime4K/Anime4K_Upscale_Denoise_VL.hlsl",
-        "sha256": "13159b02927e4f55ce67ccd3f6bcb2b6792712ae00e249e6823d99e65dd51188",
+        "sha256": "3df1e8d46b340600df509471313b94f46513b783b020eef0a36abe6b0f355d25",
         "output": {
           "WIDTH": "INPUT_WIDTH * 2",
           "HEIGHT": "INPUT_HEIGHT * 2"
@@ -1743,7 +1743,7 @@
       "level": "situational",
       "source": {
         "path": "src/Effects/Anime4K/Anime4K_Upscale_GAN_x2_M.hlsl",
-        "sha256": "7e56da7d053710e0b09b430f502188acaf0680004ae846265cf1a901860e2f46",
+        "sha256": "6e85ec033ac7669de851dc90c014ea2648d788ac613a50eda275e60e6fe33fd9",
         "output": {
           "WIDTH": "INPUT_WIDTH * 2",
           "HEIGHT": "INPUT_HEIGHT * 2"
@@ -1803,7 +1803,7 @@
       "level": "situational",
       "source": {
         "path": "src/Effects/Anime4K/Anime4K_Upscale_GAN_x2_S.hlsl",
-        "sha256": "ed0d071e74a57a35d5aa6d8f3a80831cb623d3a974ca9f7df60077eb7f814e48",
+        "sha256": "0fcb1bcb6f9ba0a8a5b8db89316ade8f0ba927cf6cfe7ae38f3fac2acbd49969",
         "output": {
           "WIDTH": "INPUT_WIDTH * 2",
           "HEIGHT": "INPUT_HEIGHT * 2"
@@ -1863,7 +1863,7 @@
       "level": "situational",
       "source": {
         "path": "src/Effects/Anime4K/Anime4K_Upscale_GAN_x3_L.hlsl",
-        "sha256": "9b91782e9eda33681267dabe5dfff6e9178434b6af29864d661f611c956bdf1e",
+        "sha256": "26a0aa0687967b15eb65193922ea306166424d18e99d14663899212be574add7",
         "output": {
           "WIDTH": "INPUT_WIDTH * 3",
           "HEIGHT": "INPUT_HEIGHT * 3"
@@ -1923,7 +1923,7 @@
       "level": "situational",
       "source": {
         "path": "src/Effects/Anime4K/Anime4K_Upscale_L.hlsl",
-        "sha256": "7439208017a2d2349b4a7bcb6ec8b16b89430f4bc0bf89a9de8ad428006f3f45",
+        "sha256": "5b10e82c2f29ea31d4349d7c03ec077e3263341d065acecb672bcf04b6dd8b33",
         "output": {
           "WIDTH": "INPUT_WIDTH * 2",
           "HEIGHT": "INPUT_HEIGHT * 2"
@@ -1983,7 +1983,7 @@
       "level": "situational",
       "source": {
         "path": "src/Effects/Anime4K/Anime4K_Upscale_S.hlsl",
-        "sha256": "8986678f5c9f90cf2a7a3a751c6687ea54d502adca0c8f83e16c31fb5e977f38",
+        "sha256": "1b6e528cc5154247edf6420870ee7d71cc777ae506f7d38845b74c15b83824f3",
         "output": {
           "WIDTH": "INPUT_WIDTH * 2",
           "HEIGHT": "INPUT_HEIGHT * 2"
@@ -2043,7 +2043,7 @@
       "level": "situational",
       "source": {
         "path": "src/Effects/Anime4K/Anime4K_Upscale_UL.hlsl",
-        "sha256": "bd979cde9f2fc99b9b35c8435169f18e03a56edd4d9a3508711d5b6341414bb7",
+        "sha256": "b13e204989c550e5630084b0b99a447d2cfa82c7b94328eff84442ccd6a3ab92",
         "output": {
           "WIDTH": "INPUT_WIDTH * 2",
           "HEIGHT": "INPUT_HEIGHT * 2"
@@ -2104,7 +2104,7 @@
       "level": "situational",
       "source": {
         "path": "src/Effects/Anime4K/Anime4K_Upscale_VL.hlsl",
-        "sha256": "7f383ef41b07a19cffe89b7fdb64715467cf5c9c8d2c9d642fc14247e95cded2",
+        "sha256": "9108eee00773ab9750a0341019072f34ec16377572ac85f4d710f1c2568b4ecc",
         "output": {
           "WIDTH": "INPUT_WIDTH * 2",
           "HEIGHT": "INPUT_HEIGHT * 2"
@@ -2165,7 +2165,7 @@
       "level": "first_try",
       "source": {
         "path": "src/Effects/Bicubic.hlsl",
-        "sha256": "34df95faed892c4ba5fd11dd9119daf0fed6705b76ce0ede9d5a7f925ec5e7bf",
+        "sha256": "162ea6a82e2c9296b8b166bcabdcfd092538644928ba742c76d66b58cba1567a",
         "output": {
           "mode": "group-output-size"
         },
@@ -2244,7 +2244,7 @@
       "level": "first_try",
       "source": {
         "path": "src/Effects/Bilinear.hlsl",
-        "sha256": "8dc1c225476ef921feae04b47bd7c6f4a802c917086ac2bfb8361fa4763e82d5",
+        "sha256": "190963e21fc4786847619dde1ab0c020c7f3da82536db2110952089accaffc08",
         "output": {
           "mode": "group-output-size"
         },
@@ -2298,7 +2298,7 @@
       "level": "first_try",
       "source": {
         "path": "src/Effects/CAS/CAS_Scaling.hlsl",
-        "sha256": "408475b55b44073d0de6cc9cf870dbe127d1c1d5158dca8138484abfbd29d802",
+        "sha256": "94abb30026838e374d32f45187d8f7b8314f2d80d34a2d9bf9bed3f2368a0ecd",
         "output": {
           "mode": "group-output-size"
         },
@@ -2366,7 +2366,7 @@
       "level": "first_try",
       "source": {
         "path": "src/Effects/CAS/CAS.hlsl",
-        "sha256": "7d510a2323a9aff1fe5daadb083a0bad678908348b3902c0dea55718af5c9c81",
+        "sha256": "05392b97d885103d10832a5cee5eed465f4abfdccf0691cc01a829da82881a5c",
         "output": {
           "WIDTH": "INPUT_WIDTH",
           "HEIGHT": "INPUT_HEIGHT"
@@ -2436,7 +2436,7 @@
       "level": "situational",
       "source": {
         "path": "src/Effects/CRT/CRT_Easymode.hlsl",
-        "sha256": "22d039fe8c33c8afb33b7480ead47461d318f51a2e216d86773d7a6176f97795",
+        "sha256": "c77d0374caeec758525b0506fd735b451e96b273872bde548024c5a636bdc99d",
         "output": {
           "mode": "group-output-size"
         },
@@ -2662,7 +2662,7 @@
       "level": "situational",
       "source": {
         "path": "src/Effects/CRT/CRT_Geom.hlsl",
-        "sha256": "8da1bbd634ef7ad0b79917aa1e889ebf3cd75a9debbfac38ea03a0c54e97a415",
+        "sha256": "da4f9153dbc777b9b8f5bbdfc0d6fe5f7af829179d59ddb0cd61f25b40900c8a",
         "output": {
           "mode": "group-output-size"
         },
@@ -2868,7 +2868,7 @@
       "level": "situational",
       "source": {
         "path": "src/Effects/CRT/CRT_Hyllian.hlsl",
-        "sha256": "06f2032322f529a1dc78873cffd41ddcc6c69f8bd860fd0f242cebbb6c7edd33",
+        "sha256": "efc42769ae739270749ed215776b0203b02c7b37675a1ef26869c87f27371e8a",
         "output": {
           "mode": "group-output-size"
         },
@@ -3054,7 +3054,7 @@
       "level": "situational",
       "source": {
         "path": "src/Effects/CRT/CRT_Lottes.hlsl",
-        "sha256": "a4cc523d06471f6ea3a8a7f91eee3b5856c5c35207da08def77582f68bce1661",
+        "sha256": "c4702bf35bce74ea33ffd48e79c814fdbe7768dfc357bd25fb6be0a2656035ba",
         "output": {
           "mode": "group-output-size"
         },
@@ -3230,7 +3230,7 @@
       "level": "situational",
       "source": {
         "path": "src/Effects/CRT/GTU_v050.hlsl",
-        "sha256": "de60b0a5e17757756eb3c68915693ffa204e75bc0cd1f3b06005aff930ec94c8",
+        "sha256": "5238514c2fd77ce2be669d187c4456eff2f28c6977a45fecfd343138f9fed2cb",
         "output": {
           "mode": "group-output-size"
         },
@@ -3366,7 +3366,7 @@
       "level": "situational",
       "source": {
         "path": "src/Effects/CuNNy/CuNNy-16x16C-NVL-DN.hlsl",
-        "sha256": "8e21ae4359d0fda96059fc0634355acdb6a3bf9ad9433cf66dec12eec46826b5",
+        "sha256": "80c15eb3482c63c11204655cf4cc14c46d73e621900108cead5529067e6eca86",
         "output": {
           "WIDTH": "INPUT_WIDTH * 2",
           "HEIGHT": "INPUT_HEIGHT * 2"
@@ -3427,7 +3427,7 @@
       "level": "situational",
       "source": {
         "path": "src/Effects/CuNNy/CuNNy-16x16C-NVL.hlsl",
-        "sha256": "d5c9757c17cfd359aa3c8aed7a04671fe2e23784d87cc4377c5eed6832c9dbb2",
+        "sha256": "cc0f5960e7681068462cad6cd88aae18ea9c30729672fee014d26fa377e7753e",
         "output": {
           "WIDTH": "INPUT_WIDTH * 2",
           "HEIGHT": "INPUT_HEIGHT * 2"
@@ -3488,7 +3488,7 @@
       "level": "situational",
       "source": {
         "path": "src/Effects/CuNNy/CuNNy-2x4C-NVL-DN.hlsl",
-        "sha256": "0947b5e59bc4adebef3e0254d4a9f756789435aa63f3732754dde9a947b5a4a3",
+        "sha256": "850645fc1772529cdb6fd035044a7d6c447689e0a9ae34e8c8606ff602c5dc8f",
         "output": {
           "WIDTH": "INPUT_WIDTH * 2",
           "HEIGHT": "INPUT_HEIGHT * 2"
@@ -3548,7 +3548,7 @@
       "level": "situational",
       "source": {
         "path": "src/Effects/CuNNy/CuNNy-2x4C-NVL.hlsl",
-        "sha256": "7f4fd581eba526dfb772f2a29177492fc4120796c88c11ae04107f9037913409",
+        "sha256": "dabc62b24052b68b37013647aff422a5d326df55e300b7b01cdf1c4a2a59bf3e",
         "output": {
           "WIDTH": "INPUT_WIDTH * 2",
           "HEIGHT": "INPUT_HEIGHT * 2"
@@ -3608,7 +3608,7 @@
       "level": "situational",
       "source": {
         "path": "src/Effects/CuNNy/CuNNy-3x4C-NVL-DN.hlsl",
-        "sha256": "b73cb9443ada5094a82f7f57c41ba0a6e094e40f3275a589d5e87d8e471b82b2",
+        "sha256": "61db0c644b5cc13a86e709925734b799b924c339a93b00f6056bb6c443522725",
         "output": {
           "WIDTH": "INPUT_WIDTH * 2",
           "HEIGHT": "INPUT_HEIGHT * 2"
@@ -3668,7 +3668,7 @@
       "level": "situational",
       "source": {
         "path": "src/Effects/CuNNy/CuNNy-3x4C-NVL.hlsl",
-        "sha256": "b3e231d5ab5a933e1030e40d594f43eb9d0ce569fae8e7647b21eacfbf53a0dd",
+        "sha256": "4199e62859d8c6f1a86dfd96716200b295774bbc4275dec00f3fde50859ebe87",
         "output": {
           "WIDTH": "INPUT_WIDTH * 2",
           "HEIGHT": "INPUT_HEIGHT * 2"
@@ -3728,7 +3728,7 @@
       "level": "situational",
       "source": {
         "path": "src/Effects/CuNNy/CuNNy-4x16C-NVL-DN.hlsl",
-        "sha256": "cd94d5d1742ca27bbd7bf666422b1bddcd38176ac33726ec3dd40bc402f8b774",
+        "sha256": "103116e578c1ae25bb8b4037f02afa858d237ee84af2031a112759466347d741",
         "output": {
           "WIDTH": "INPUT_WIDTH * 2",
           "HEIGHT": "INPUT_HEIGHT * 2"
@@ -3788,7 +3788,7 @@
       "level": "situational",
       "source": {
         "path": "src/Effects/CuNNy/CuNNy-4x16C-NVL.hlsl",
-        "sha256": "41504a33c5c8eae852c0e15b0f55d6af2a1a8cb8ba3b8f5b5febb99703f48938",
+        "sha256": "534c9f983a67685b82376291d9c8cfa39f366aacda1e5a9ba8c645a094425283",
         "output": {
           "WIDTH": "INPUT_WIDTH * 2",
           "HEIGHT": "INPUT_HEIGHT * 2"
@@ -3848,7 +3848,7 @@
       "level": "situational",
       "source": {
         "path": "src/Effects/CuNNy/CuNNy-4x4C-NVL-DN.hlsl",
-        "sha256": "c60f9170ec5de48b87a0808dcc9f9a10a4f9e1edf9f4b36d24cb97d5c334fccd",
+        "sha256": "cde36734fc82d6a47bcee123d03f601684591fae2e8137de5f759ddc21ed3e5e",
         "output": {
           "WIDTH": "INPUT_WIDTH * 2",
           "HEIGHT": "INPUT_HEIGHT * 2"
@@ -3908,7 +3908,7 @@
       "level": "situational",
       "source": {
         "path": "src/Effects/CuNNy/CuNNy-4x4C-NVL.hlsl",
-        "sha256": "75cb7cc4b027c0aeab6d9ca1517f803dc4a91b34f030ed1395e0325da91b179e",
+        "sha256": "5181974ca4809befa1c9d900cf523316f4041caf352da93af320a370b8ae44b1",
         "output": {
           "WIDTH": "INPUT_WIDTH * 2",
           "HEIGHT": "INPUT_HEIGHT * 2"
@@ -3968,7 +3968,7 @@
       "level": "situational",
       "source": {
         "path": "src/Effects/CuNNy/CuNNy-4x8C-NVL-DN.hlsl",
-        "sha256": "e6028fc8090f9e5e2a5de32a1fdd5887962454ca0e43371d0535c8c36ca5b9c9",
+        "sha256": "901d6f060fbcdcd6dca19fde639bb73a322ab7ec89055edf6ebd1c085c5b3758",
         "output": {
           "WIDTH": "INPUT_WIDTH * 2",
           "HEIGHT": "INPUT_HEIGHT * 2"
@@ -4028,7 +4028,7 @@
       "level": "situational",
       "source": {
         "path": "src/Effects/CuNNy/CuNNy-4x8C-NVL.hlsl",
-        "sha256": "ea03054b3102f09c731388235e7d974c7b552c3eef4ed4721f4bdd178b35cc33",
+        "sha256": "96db692078fa010e726b4bb94f3e54afcaf485d52ea196f8f9dbc670706180b8",
         "output": {
           "WIDTH": "INPUT_WIDTH * 2",
           "HEIGHT": "INPUT_HEIGHT * 2"
@@ -4088,7 +4088,7 @@
       "level": "situational",
       "source": {
         "path": "src/Effects/CuNNy/CuNNy-6x8C-NVL-DN.hlsl",
-        "sha256": "4c5635fa59df977db24ef1ddd7f5b9293419e1dac4d53051d3b3d5ea46a884ee",
+        "sha256": "117c60c8b3f8aa2cfa8a3cb19f8768b675bb433a8b730b046c7fccfc0d37b60b",
         "output": {
           "WIDTH": "INPUT_WIDTH * 2",
           "HEIGHT": "INPUT_HEIGHT * 2"
@@ -4149,7 +4149,7 @@
       "level": "situational",
       "source": {
         "path": "src/Effects/CuNNy/CuNNy-6x8C-NVL.hlsl",
-        "sha256": "b7f969e19685ce9895581528c9cef7499e9b5ffb894e8027ea3686165b689c41",
+        "sha256": "86fa53e9ad9d89ae03f57b68d0a161d66b124cef4c8420cea46bf28a47a95e04",
         "output": {
           "WIDTH": "INPUT_WIDTH * 2",
           "HEIGHT": "INPUT_HEIGHT * 2"
@@ -4210,7 +4210,7 @@
       "level": "situational",
       "source": {
         "path": "src/Effects/CuNNy/CuNNy-8x16C-NVL-DN.hlsl",
-        "sha256": "9752772b6d7a87a309d62145a7fffc1210c713f0c95fbc55606289705286f227",
+        "sha256": "b475bdaf0005fa61cb065a060624646500e26d70c41e6fceb7838d822570d5ab",
         "output": {
           "WIDTH": "INPUT_WIDTH * 2",
           "HEIGHT": "INPUT_HEIGHT * 2"
@@ -4271,7 +4271,7 @@
       "level": "situational",
       "source": {
         "path": "src/Effects/CuNNy/CuNNy-8x16C-NVL.hlsl",
-        "sha256": "a14d3a43396f7138a6e5a640e12c104ef2c3eef14948ac5c7e1cf8d0922596a0",
+        "sha256": "17a25a3a8231904bc42ab1df4a9a1acfb44fa86de43470b568485a6dd2258227",
         "output": {
           "WIDTH": "INPUT_WIDTH * 2",
           "HEIGHT": "INPUT_HEIGHT * 2"
@@ -4332,7 +4332,7 @@
       "level": "situational",
       "source": {
         "path": "src/Effects/CuNNy/CuNNy-8x4C-NVL-DN.hlsl",
-        "sha256": "dfdafc6e34379848f7e7c6f0b2ac9df49595ae8a5b967ca4294fb7c8440385fc",
+        "sha256": "aeae2164a7b93b7c6692bd6b6beb423765f8d9299e17df26c147d72413d443db",
         "output": {
           "WIDTH": "INPUT_WIDTH * 2",
           "HEIGHT": "INPUT_HEIGHT * 2"
@@ -4393,7 +4393,7 @@
       "level": "situational",
       "source": {
         "path": "src/Effects/CuNNy/CuNNy-8x4C-NVL.hlsl",
-        "sha256": "e43433bcae1d2259ddd376e578187d5aac8bb3e587cdee095a55745f391df824",
+        "sha256": "a64f2ec297e644a53c5ed62f452ea43124933851197e9ce24bb7988ae2cfbb12",
         "output": {
           "WIDTH": "INPUT_WIDTH * 2",
           "HEIGHT": "INPUT_HEIGHT * 2"
@@ -4454,7 +4454,7 @@
       "level": "situational",
       "source": {
         "path": "src/Effects/CuNNy/CuNNy-8x8C-NVL-DN.hlsl",
-        "sha256": "7b355c5ab923caa405647333a0fca574ed128aa3044d87f15357cf097dc76d58",
+        "sha256": "69bafab4f35bb0c1eba9a3223e8e711ac289d66efacadef8f0fc0ad2d74046be",
         "output": {
           "WIDTH": "INPUT_WIDTH * 2",
           "HEIGHT": "INPUT_HEIGHT * 2"
@@ -4515,7 +4515,7 @@
       "level": "situational",
       "source": {
         "path": "src/Effects/CuNNy/CuNNy-8x8C-NVL.hlsl",
-        "sha256": "b3fc6d106de0a00f7201f57e4ee2b5dd9b37f34481d4cb46c58f85bf6575e4aa",
+        "sha256": "95cabbd22d91aa47865b57d4cb418a3cf56ec40ef62998d3d22d20d1a349ab67",
         "output": {
           "WIDTH": "INPUT_WIDTH * 2",
           "HEIGHT": "INPUT_HEIGHT * 2"
@@ -4576,7 +4576,7 @@
       "level": "situational",
       "source": {
         "path": "src/Effects/CuNNy2/CuNNy-3x12-NVL.hlsl",
-        "sha256": "2854f9689b0d981c4f63f1b695134fc16d63f513df495daca4d5a789fb62e289",
+        "sha256": "0d9e6fb4605818243eaff2656889a70d0336ca13e5c79f4e5de649225ca5fd26",
         "output": {
           "WIDTH": "INPUT_WIDTH * 2",
           "HEIGHT": "INPUT_HEIGHT * 2"
@@ -4636,7 +4636,7 @@
       "level": "situational",
       "source": {
         "path": "src/Effects/CuNNy2/CuNNy-4x12-NVL.hlsl",
-        "sha256": "c5a22fcdfcbcbd08d18ad80c02c5ff9fab0fc3658a4e95030a4293394b6b804b",
+        "sha256": "ee3360229edb8f79c2f3e1790d304b8228482469d6e220d109a59fd6488b7d1b",
         "output": {
           "WIDTH": "INPUT_WIDTH * 2",
           "HEIGHT": "INPUT_HEIGHT * 2"
@@ -4696,7 +4696,7 @@
       "level": "situational",
       "source": {
         "path": "src/Effects/CuNNy2/CuNNy-4x16-NVL.hlsl",
-        "sha256": "9d8892be5709b65165310e38132d38bd03f83f7e52ecb93605f186f3d1dda975",
+        "sha256": "df0f8c5d233777997d32d6dc064b88e6181c26dbf4987fd1471cf569d700fd81",
         "output": {
           "WIDTH": "INPUT_WIDTH * 2",
           "HEIGHT": "INPUT_HEIGHT * 2"
@@ -4756,7 +4756,7 @@
       "level": "situational",
       "source": {
         "path": "src/Effects/CuNNy2/CuNNy-4x24-NVL.hlsl",
-        "sha256": "a87729163a08c37062bbe58ef47b85ab64fd1900bdd72b12f561198dd574248a",
+        "sha256": "65acb3b72231baaafe11b98766cc4be0ae2068c599cbfb8f7307888b2cbd2054",
         "output": {
           "WIDTH": "INPUT_WIDTH * 2",
           "HEIGHT": "INPUT_HEIGHT * 2"
@@ -4816,7 +4816,7 @@
       "level": "situational",
       "source": {
         "path": "src/Effects/CuNNy2/CuNNy-4x32-NVL.hlsl",
-        "sha256": "8b5b040af7c0ce4f703ce0f02123511f0763472ed659c796e71edfd8d46f735a",
+        "sha256": "6a54e9653eaaa9b34778a7dba474f1608981272b54127b7af2c7a1ed8a040efd",
         "output": {
           "WIDTH": "INPUT_WIDTH * 2",
           "HEIGHT": "INPUT_HEIGHT * 2"
@@ -4876,7 +4876,7 @@
       "level": "situational",
       "source": {
         "path": "src/Effects/CuNNy2/CuNNy-8x32-NVL.hlsl",
-        "sha256": "1ace603f1187ef0c8284ab9e289878a7b80d0b08ce23e1c716b107b80ae2043e",
+        "sha256": "4d2188b2625258f160f5cfca438c1561ec7cebec85ed5db2c406d79740dbe414",
         "output": {
           "WIDTH": "INPUT_WIDTH * 2",
           "HEIGHT": "INPUT_HEIGHT * 2"
@@ -4937,7 +4937,7 @@
       "level": "situational",
       "source": {
         "path": "src/Effects/CuNNy2/CuNNy-fast-NVL.hlsl",
-        "sha256": "062cfe2cc949b10ce2177921eb9579009a7de80fe3d4dae1f0bb03ed6efb3ba1",
+        "sha256": "8a250e626470b3e3887039c1c39caabe11eea269463b66a133330c208a440d83",
         "output": {
           "WIDTH": "INPUT_WIDTH * 2",
           "HEIGHT": "INPUT_HEIGHT * 2"
@@ -4997,7 +4997,7 @@
       "level": "situational",
       "source": {
         "path": "src/Effects/CuNNy2/CuNNy-faster-NVL.hlsl",
-        "sha256": "da32f92d7f5b5512945a05e13d129d402aaa954c4b32d71fc2c55ffff01601db",
+        "sha256": "12e98cf2035c4379acf3ef89d25ee4375dca580f1f8fbbe7b1e31ec3277459b3",
         "output": {
           "WIDTH": "INPUT_WIDTH * 2",
           "HEIGHT": "INPUT_HEIGHT * 2"
@@ -5057,7 +5057,7 @@
       "level": "situational",
       "source": {
         "path": "src/Effects/CuNNy2/CuNNy-veryfast-NVL.hlsl",
-        "sha256": "050b388bc944289158d00e9d78ebdacd92e70e29aa7ef0abbfaa674b559d7e57",
+        "sha256": "e56717aed34fb9919b2e4070295b5d8cb32e0b069a6161f5843eab56fe195716",
         "output": {
           "WIDTH": "INPUT_WIDTH * 2",
           "HEIGHT": "INPUT_HEIGHT * 2"
@@ -5117,7 +5117,7 @@
       "level": "situational",
       "source": {
         "path": "src/Effects/Deband.hlsl",
-        "sha256": "150dc67e6701fec7fc7a343d6d4a91b0a37f3dc296acf76cef03633b7767d231",
+        "sha256": "1b3169c619d1e5839bc3d32bec56b2c99f7538cc35e968592e84a06e21057f04",
         "output": {
           "WIDTH": "INPUT_WIDTH",
           "HEIGHT": "INPUT_HEIGHT"
@@ -5213,7 +5213,7 @@
       "level": "diagnostic",
       "source": {
         "path": "src/Effects/Diagnostics/FrameGuidance_Confidence.hlsl",
-        "sha256": "ec0daf3152566223015f0704946680903f4d88d065670b8e1df6c4f0e2d79a97",
+        "sha256": "ed68d2f7cfe62646c23bbbe346c709545ef4995b23837c9cb29d3e3500993e2a",
         "output": {
           "WIDTH": "INPUT_WIDTH",
           "HEIGHT": "INPUT_HEIGHT"
@@ -5306,7 +5306,7 @@
       "level": "diagnostic",
       "source": {
         "path": "src/Effects/Diagnostics/FrameGuidance_Motion.hlsl",
-        "sha256": "120a9bce673c87b235a6a77d88e5a85b6f3b671bdc7de3dbfa12ff63770915d7",
+        "sha256": "56dd18b685513fca8866c076d3dfba8e1824fad26e16e76fc080501840676327",
         "output": {
           "WIDTH": "INPUT_WIDTH",
           "HEIGHT": "INPUT_HEIGHT"
@@ -5409,7 +5409,7 @@
       "level": "advanced",
       "source": {
         "path": "src/Effects/DLSS/DLSS_SR.hlsl",
-        "sha256": "6c6898f0c53677ce579456f7163ed571f34689c54f48712f206921a12e0dbb0a",
+        "sha256": "4ae29ba1ec888401bb6b01671667681b87e61e69bd6389373568545a11c12abb",
         "output": {
           "mode": "group-output-size"
         },
@@ -5532,7 +5532,7 @@
       "level": "advanced",
       "source": {
         "path": "src/Effects/DLSSFG/DLSS_FrameGeneration.hlsl",
-        "sha256": "db3f595e3bcc5184cb494eb7dc0e74567da90682169305d4249f581216ab8ac1",
+        "sha256": "8243ee9767f1d45a2923453fc794d4a276ef698372baaef886008166eed8b08c",
         "output": {
           "WIDTH": "INPUT_WIDTH",
           "HEIGHT": "INPUT_HEIGHT"
@@ -5668,7 +5668,7 @@
       "level": "advanced",
       "source": {
         "path": "src/Effects/DLSSNR/DLSSNR_AI_Filter.hlsl",
-        "sha256": "8abfe3e438be446a109ea73a08beb1b4c8be3c5ef59e3c03271c7f67ce24e4ae",
+        "sha256": "ee3f1f5be9c63bb4ab82a8b191f2e34a31833d1dbe8c2f1ef72225cf21bdf604",
         "output": {
           "WIDTH": "INPUT_WIDTH",
           "HEIGHT": "INPUT_HEIGHT"
@@ -6396,7 +6396,7 @@
       "level": "situational",
       "source": {
         "path": "src/Effects/FrameRate_Filter.hlsl",
-        "sha256": "5eac9faa76126de73b6b8e33ab3a24d12cc5328c95d6f907dc3bd2251e0121c9",
+        "sha256": "a0b44cdb0bde54b25974d2752ea602a60e94c91106f0574fd07ccc5f80097e0f",
         "output": {
           "WIDTH": "INPUT_WIDTH",
           "HEIGHT": "INPUT_HEIGHT"
@@ -6485,7 +6485,7 @@
       "level": "first_try",
       "source": {
         "path": "src/Effects/FSR/FSR_EASU.hlsl",
-        "sha256": "4c01443b09ea7e616691e3916d454c431e2ff139d91eda0189196d587d8d1d40",
+        "sha256": "f8dfbdd21a652a0551836f5f5949655b04c2a2b23bf630b0b641a1a46725ecb6",
         "output": {
           "mode": "group-output-size"
         },
@@ -6543,7 +6543,7 @@
       "level": "first_try",
       "source": {
         "path": "src/Effects/FSR/FSR_RCAS.hlsl",
-        "sha256": "c8d7a35a40e94fc6776b5d0c654c119c69b1be830e6d5fdacddaf0de6198ab2c",
+        "sha256": "28b09760ca698cddbf2c25ca8773c3a71b87c9c9b9acc3eace6f5c0130fa23fa",
         "output": {
           "WIDTH": "INPUT_WIDTH",
           "HEIGHT": "INPUT_HEIGHT"
@@ -6614,7 +6614,7 @@
       "level": "advanced",
       "source": {
         "path": "src/Effects/FSR2/FSR2_SR.hlsl",
-        "sha256": "c20dc2c053ba3d385074c7969a850cec467fbe5b970bc2a6191c4614165e2d00",
+        "sha256": "9d323f095e99aa241660dd9082e4502d569b82ecdc05f3952e3999753f31d485",
         "output": {
           "mode": "group-output-size"
         },
@@ -6717,7 +6717,7 @@
       "level": "advanced",
       "source": {
         "path": "src/Effects/FSR3/FSR3_SR.hlsl",
-        "sha256": "9e67dbe6434da5f0e064bed45325640b89fd9c826b2c38737049f03fa6d7f5a1",
+        "sha256": "3a82aa445b24b76d737c4a629d6cefe695ad2d33ea7a470581057d05a1cec5f8",
         "output": {
           "mode": "group-output-size"
         },
@@ -6820,7 +6820,7 @@
       "level": "advanced",
       "source": {
         "path": "src/Effects/FSR4/FSR4_SR.hlsl",
-        "sha256": "0f4188819e71e6e42c7ea34c49fd97c900526cd62845615e28c5821dcf1193a1",
+        "sha256": "11d95f015627fea173ab5aa61917ec3405275831248427f63a872b6d88bc9850",
         "output": {
           "mode": "group-output-size"
         },
@@ -6923,7 +6923,7 @@
       "level": "situational",
       "source": {
         "path": "src/Effects/FSRCNNX/FSRCNNX_LineArt.hlsl",
-        "sha256": "2eb28069eb4b325065ec8d44b00309b79df8ce1e06a81390dc0fa2d065ddb2e4",
+        "sha256": "d2ea77e48acdada361930ecfa06676d513ff5e5ffbd234e1c36456a7c0999b15",
         "output": {
           "WIDTH": "INPUT_WIDTH * 2",
           "HEIGHT": "INPUT_HEIGHT * 2"
@@ -6986,7 +6986,7 @@
       "level": "situational",
       "source": {
         "path": "src/Effects/FSRCNNX/FSRCNNX.hlsl",
-        "sha256": "8def08f5b0603c59fd90c18c3bd1a1311a2fbed7c8e55c024345cc004d4a1784",
+        "sha256": "777cb5c841295b6f17a7ccdce6c1a3b1e3df9d401e2712f6d3b4e1d493cab590",
         "output": {
           "WIDTH": "INPUT_WIDTH * 2",
           "HEIGHT": "INPUT_HEIGHT * 2"
@@ -7049,7 +7049,7 @@
       "level": "first_try",
       "source": {
         "path": "src/Effects/FXAA/FXAA_High.hlsl",
-        "sha256": "a6e5f038742ca54062d48aad6b949dac93fee09a5b92dd6d8eb8fee7da333144",
+        "sha256": "9d6394619e77d4fdc6b5c6f0f12074a038e4ee6b85505982456ab2279f434cd7",
         "output": {
           "WIDTH": "INPUT_WIDTH",
           "HEIGHT": "INPUT_HEIGHT"
@@ -7108,7 +7108,7 @@
       "level": "situational",
       "source": {
         "path": "src/Effects/FXAA/FXAA_Medium.hlsl",
-        "sha256": "a0be0c64ef868c8ae4e095970b7051492b9afec2328c0b204dcf85424d5cd1a6",
+        "sha256": "b0c9d43078a47887f9a81061f6b175e827624a997a408c3a502745dd62b24724",
         "output": {
           "WIDTH": "INPUT_WIDTH",
           "HEIGHT": "INPUT_HEIGHT"
@@ -7166,7 +7166,7 @@
       "level": "situational",
       "source": {
         "path": "src/Effects/FXAA/FXAA_Ultra.hlsl",
-        "sha256": "e98bf6388064183095d308b70f97667ac5008fe6d528cb421fc0ab257fa720b6",
+        "sha256": "b57cf9364b676e48700258d031649dc9b6e8051dc6180306eb03aa9f7275af69",
         "output": {
           "WIDTH": "INPUT_WIDTH",
           "HEIGHT": "INPUT_HEIGHT"
@@ -7224,7 +7224,7 @@
       "level": "situational",
       "source": {
         "path": "src/Effects/ImageAdjustment.hlsl",
-        "sha256": "6d75a6b38cf7476020442e748025902cf9de97882b89c62868f97681305686b1",
+        "sha256": "3b336446eba5a64b41cd3167cfd172d17841c495892784c042de1c35a63f46a5",
         "output": {
           "WIDTH": "INPUT_WIDTH",
           "HEIGHT": "INPUT_HEIGHT"
@@ -7390,7 +7390,7 @@
       "level": "situational",
       "source": {
         "path": "src/Effects/Jinc.hlsl",
-        "sha256": "d05f9f1d5b8a97f245401da40a3d11332fe8de4fa021d9726e3e9f81f6cd138b",
+        "sha256": "c43f72c20422c945accb979dc2629953762a22b0d97ae839146ecb639bc867d3",
         "output": {
           "mode": "group-output-size"
         },
@@ -7478,7 +7478,7 @@
       "level": "situational",
       "source": {
         "path": "src/Effects/k7_modernAnime_FHD_x2.hlsl",
-        "sha256": "ed25819e8d9106274d69c6d9e6264cca79270c68269416b6eee1910e81aba2e1",
+        "sha256": "7a86f75f6c42cfc396c02a580bc8240de73a0f9913fe93d3a4d3cf195b6adff4",
         "output": {
           "WIDTH": "INPUT_WIDTH * 2",
           "HEIGHT": "INPUT_HEIGHT * 2"
@@ -7534,7 +7534,7 @@
       "level": "first_try",
       "source": {
         "path": "src/Effects/Lanczos.hlsl",
-        "sha256": "396828b2a4aa90a5b397092651a946032042721e0c8fd96ff1825063c35fb4a8",
+        "sha256": "e65863d405e3c23a3050c5afd5cc08740c029c711e011b5b4cb571d3393d7ac0",
         "output": {
           "mode": "group-output-size"
         },
@@ -7599,7 +7599,7 @@
       "level": "situational",
       "source": {
         "path": "src/Effects/MLAA/MLAA.hlsl",
-        "sha256": "fa8817000e3cbe7782d119edae615bdb15aa033202fb46df4ce9465da7f33470",
+        "sha256": "9b30f74aa6c01b1d35945833906cc5fd1684ad35bc67665cba6de64601822584",
         "output": {
           "WIDTH": "INPUT_WIDTH",
           "HEIGHT": "INPUT_HEIGHT"
@@ -7676,7 +7676,7 @@
       "level": "first_try",
       "source": {
         "path": "src/Effects/Nearest.hlsl",
-        "sha256": "1291a608c0d06c09f576ff0e3d6b2b81fdda2daed53337137d12a3b79cff4d1d",
+        "sha256": "ce385ae9872018af7166789e45e5b58668b66ec56f9fe05f8a81c9b94b13754a",
         "output": {
           "mode": "group-output-size"
         },
@@ -7731,7 +7731,7 @@
       "level": "first_try",
       "source": {
         "path": "src/Effects/NIS/NIS.hlsl",
-        "sha256": "4233a70dd00ea015e1608e98d27d092c7caa08a8b7a9f8da6f3021e9258e8650",
+        "sha256": "0ed9f6ae425877b17eb5817e0a7381102c5aef439b11d009ddf61ec95244acbc",
         "output": {
           "mode": "group-output-size"
         },
@@ -7801,7 +7801,7 @@
       "level": "first_try",
       "source": {
         "path": "src/Effects/NIS/NVSharpen.hlsl",
-        "sha256": "23e82852c23b199765c5a97b03f49a94e25cd57f32485e29a83c8185b69b16ec",
+        "sha256": "97fa100a016a560d3e0c460cf4f9ba6dbcada1c0a64372e43e9e43f64e507549",
         "output": {
           "WIDTH": "INPUT_WIDTH",
           "HEIGHT": "INPUT_HEIGHT"
@@ -7873,7 +7873,7 @@
       "level": "situational",
       "source": {
         "path": "src/Effects/NNEDI3/NNEDI3_nns128_win8x4.hlsl",
-        "sha256": "f4bf8a53a934270b9872028ff1c67506afaa2dc764726165ea3860de7af089b3",
+        "sha256": "a1e6b4adee40a7fce7472006f9e265399d31deeaaaf681d768d71f7588d2cccf",
         "output": {
           "WIDTH": " INPUT_WIDTH * 1 * 2",
           "HEIGHT": "INPUT_HEIGHT * 2 * 1"
@@ -7934,7 +7934,7 @@
       "level": "situational",
       "source": {
         "path": "src/Effects/NNEDI3/NNEDI3_nns128_win8x6.hlsl",
-        "sha256": "111b8534d603897fe88f95e99fae7e9eedbf9a25336665d24b3a747e92a13024",
+        "sha256": "2134c9aafe9d4052775d6ec4a9d8e47e2ccb3fcae045f0d24dea0a0c1e4a904d",
         "output": {
           "WIDTH": " INPUT_WIDTH * 1 * 2",
           "HEIGHT": "INPUT_HEIGHT * 2 * 1"
@@ -7995,7 +7995,7 @@
       "level": "situational",
       "source": {
         "path": "src/Effects/NNEDI3/NNEDI3_nns16_win8x4.hlsl",
-        "sha256": "d7792ae295a41340af8a6c0cc5a2835e098523c152a550dcd0c29460f1b5077d",
+        "sha256": "df293a727aab228f24e2afdcea441fb6990fd4165760734ebfc389c365572d32",
         "output": {
           "WIDTH": " INPUT_WIDTH * 1 * 2",
           "HEIGHT": "INPUT_HEIGHT * 2 * 1"
@@ -8056,7 +8056,7 @@
       "level": "situational",
       "source": {
         "path": "src/Effects/NNEDI3/NNEDI3_nns16_win8x6.hlsl",
-        "sha256": "8b787a11b35eaa9e208211c1cc0e8ea732958eb91d0e4b8c9be1af4123ed0924",
+        "sha256": "7d215f738c9873d309d7da52281ec6bf277d6dec8003062a29176835d3961778",
         "output": {
           "WIDTH": " INPUT_WIDTH * 1 * 2",
           "HEIGHT": "INPUT_HEIGHT * 2 * 1"
@@ -8117,7 +8117,7 @@
       "level": "situational",
       "source": {
         "path": "src/Effects/NNEDI3/NNEDI3_nns256_win8x4.hlsl",
-        "sha256": "fb5c70522975547046c037363426eca5ff5567b408714cca9a1a28b4a60b40a8",
+        "sha256": "de5197ffd9ff2254fff366cd12fcd932056df631b6b279031b121165e5d64042",
         "output": {
           "WIDTH": " INPUT_WIDTH * 1 * 2",
           "HEIGHT": "INPUT_HEIGHT * 2 * 1"
@@ -8178,7 +8178,7 @@
       "level": "situational",
       "source": {
         "path": "src/Effects/NNEDI3/NNEDI3_nns256_win8x6.hlsl",
-        "sha256": "238c2acddb41a74889478a1b04b66d2ddae6cd804f5b7d228b092eb54adeb18b",
+        "sha256": "d9c9d77382623ac7c1235c093c8e79fc55823177b8f76edff45ed4f8003e57e3",
         "output": {
           "WIDTH": " INPUT_WIDTH * 1 * 2",
           "HEIGHT": "INPUT_HEIGHT * 2 * 1"
@@ -8239,7 +8239,7 @@
       "level": "situational",
       "source": {
         "path": "src/Effects/NNEDI3/NNEDI3_nns32_win8x4.hlsl",
-        "sha256": "c079fa0ff37f0e3a8e873b675d84b000a84a5bd4e7a8bbdb521c493a2784c23f",
+        "sha256": "f011b77b37ee62f7a9d8c73b1c67c9b847eb65a92796ac5613fa94d008fa7e9f",
         "output": {
           "WIDTH": " INPUT_WIDTH * 1 * 2",
           "HEIGHT": "INPUT_HEIGHT * 2 * 1"
@@ -8300,7 +8300,7 @@
       "level": "situational",
       "source": {
         "path": "src/Effects/NNEDI3/NNEDI3_nns32_win8x6.hlsl",
-        "sha256": "c00685a75e3159c722fc0ef25e9577ae99ed75391a64b6cfd2130ed1fd7d002e",
+        "sha256": "80408fc0cf6fa9d2d00ab2841463e106bba94c9146c93086658099d67e1629f0",
         "output": {
           "WIDTH": " INPUT_WIDTH * 1 * 2",
           "HEIGHT": "INPUT_HEIGHT * 2 * 1"
@@ -8361,7 +8361,7 @@
       "level": "situational",
       "source": {
         "path": "src/Effects/NNEDI3/NNEDI3_nns64_win8x4.hlsl",
-        "sha256": "6a699d8b2cd40e0bb97e16db8ba732d1be8ca3daf59d8aa3193d2fca99de7682",
+        "sha256": "e193baaed3d1c7a50017412419dd263ba26c5bf58da9dc3cd54a950643a88b8c",
         "output": {
           "WIDTH": " INPUT_WIDTH * 1 * 2",
           "HEIGHT": "INPUT_HEIGHT * 2 * 1"
@@ -8422,7 +8422,7 @@
       "level": "situational",
       "source": {
         "path": "src/Effects/NNEDI3/NNEDI3_nns64_win8x6.hlsl",
-        "sha256": "2c1b1f2d23de1f26d7e92c31fea6a6daacadd9e3f31b7d40aee6496f0b9d0548",
+        "sha256": "01881e54f12fb05ac4677b14cee26e638b3454164230a499745c551d5391cdcc",
         "output": {
           "WIDTH": " INPUT_WIDTH * 1 * 2",
           "HEIGHT": "INPUT_HEIGHT * 2 * 1"
@@ -8483,7 +8483,7 @@
       "level": "situational",
       "source": {
         "path": "src/Effects/Pixel Art/MMPX.hlsl",
-        "sha256": "c1d5388ff3b3bcebda78944ece897ed30a3437a23495b8f248dde333569d8325",
+        "sha256": "7d37e87b1f29417f6596354d1a745297c1a416821d3a927216f3ec0a813500f8",
         "output": {
           "WIDTH": "INPUT_WIDTH * 2",
           "HEIGHT": "INPUT_HEIGHT * 2"
@@ -8540,7 +8540,7 @@
       "level": "situational",
       "source": {
         "path": "src/Effects/Pixel Art/Pixellate.hlsl",
-        "sha256": "d0484c66f0a83dbb28ccbfcb649e7426f7aa10ba9b58e15a7082fffe528452d3",
+        "sha256": "74fd48457bbfdad1a819d5380ef12a93571b4ed490da4febad724427334a75ae",
         "output": {
           "mode": "group-output-size"
         },
@@ -8596,7 +8596,7 @@
       "level": "situational",
       "source": {
         "path": "src/Effects/Pixel Art/SharpBilinear.hlsl",
-        "sha256": "44f7412bb8477eb7b015b50aa8f047d7537877a1166721a6ceb9a48528bc9053",
+        "sha256": "7233cc9b5f0580b46da3a1500897ae0774ae8ff7f83d483a2789fd902ad5474b",
         "output": {
           "mode": "group-output-size"
         },
@@ -8652,7 +8652,7 @@
       "level": "situational",
       "source": {
         "path": "src/Effects/RAVU/RAVU_3x_R2_RGB.hlsl",
-        "sha256": "6b7308a9b7812dd9f7f877b53a04a42f4e1cb8e2f5d793e9ac1b20d669adf040",
+        "sha256": "67e0b5da13081c6fb7f0d929e16e046c6538e273a4d9e137deb37352e03c95e9",
         "output": {
           "WIDTH": " INPUT_WIDTH * 3",
           "HEIGHT": "INPUT_HEIGHT * 3"
@@ -8713,7 +8713,7 @@
       "level": "situational",
       "source": {
         "path": "src/Effects/RAVU/RAVU_3x_R2.hlsl",
-        "sha256": "21c1dc0e4cff9a10d6019c2e03edb6b866b6aa79e49f30bd137a81900e62260a",
+        "sha256": "0c414b2a25aac01148ffa73c96f4809450e57028ff87a34703ee5745a5fd0c02",
         "output": {
           "WIDTH": " INPUT_WIDTH * 3",
           "HEIGHT": "INPUT_HEIGHT * 3"
@@ -8774,7 +8774,7 @@
       "level": "situational",
       "source": {
         "path": "src/Effects/RAVU/RAVU_3x_R3_RGB.hlsl",
-        "sha256": "20cf7ea6e0e85769b46002bbc498e69c77d28b3d67b00ea2356bf6dfec0ae464",
+        "sha256": "a78a9394ee142e2e00b9427642801c353f3be1e186c165201bf3327e73ffc5d2",
         "output": {
           "WIDTH": " INPUT_WIDTH * 3",
           "HEIGHT": "INPUT_HEIGHT * 3"
@@ -8835,7 +8835,7 @@
       "level": "situational",
       "source": {
         "path": "src/Effects/RAVU/RAVU_3x_R3.hlsl",
-        "sha256": "88ef2cf5722e9800f076dbc582d71d2a11adb43e0eaf8d641c6f0ed6c60c1e2e",
+        "sha256": "770c2f2d2bac463a63b847e6968e67fe30e6a90e715fe2fbba43eebfa68b94e3",
         "output": {
           "WIDTH": " INPUT_WIDTH * 3",
           "HEIGHT": "INPUT_HEIGHT * 3"
@@ -8896,7 +8896,7 @@
       "level": "situational",
       "source": {
         "path": "src/Effects/RAVU/RAVU_3x_R4_RGB.hlsl",
-        "sha256": "7d84cad6598b702f9f415a12b933b19c8ca65336b028b10e2cebec4141ef4f87",
+        "sha256": "db2576f4b71104e566df8f2a65efc1562c79a95b2b1e086e4aaa71a79ebee4c3",
         "output": {
           "WIDTH": " INPUT_WIDTH * 3",
           "HEIGHT": "INPUT_HEIGHT * 3"
@@ -8957,7 +8957,7 @@
       "level": "situational",
       "source": {
         "path": "src/Effects/RAVU/RAVU_3x_R4.hlsl",
-        "sha256": "2f8ee744b5ecf79462eb0998b81b36afdf8564414daf1e7aa2127dd49b12c3cb",
+        "sha256": "5f8cc3ec0ab80dfa9e04be5c3cb9b1754c9195a8404930d6960c208a84823766",
         "output": {
           "WIDTH": " INPUT_WIDTH * 3",
           "HEIGHT": "INPUT_HEIGHT * 3"
@@ -9018,7 +9018,7 @@
       "level": "situational",
       "source": {
         "path": "src/Effects/RAVU/RAVU_Lite_AR_R2.hlsl",
-        "sha256": "e1a5410f631afbec014fe30d6e9f21b620c8d73d18955b45c7cc467214343012",
+        "sha256": "0d884b3d0751b4c14154f101317c093ad14148b688f1ce83606ff3b336d2ed17",
         "output": {
           "WIDTH": " INPUT_WIDTH * 2",
           "HEIGHT": "INPUT_HEIGHT * 2"
@@ -9079,7 +9079,7 @@
       "level": "situational",
       "source": {
         "path": "src/Effects/RAVU/RAVU_Lite_AR_R3.hlsl",
-        "sha256": "9d4f217f7391b9947cd32b7e783112b5525d5a050c7bc44a1c3f9017b8bccc85",
+        "sha256": "8f23a617f02812bec40d42955e36bd3e2d614ebdaa9658931a55ecdee6a11822",
         "output": {
           "WIDTH": " INPUT_WIDTH * 2",
           "HEIGHT": "INPUT_HEIGHT * 2"
@@ -9140,7 +9140,7 @@
       "level": "situational",
       "source": {
         "path": "src/Effects/RAVU/RAVU_Lite_AR_R4.hlsl",
-        "sha256": "4ba927472346e37c50de4aac88843a4cfe8d89750aacf49e0b58e14a66229934",
+        "sha256": "9fe08638824be82a2709daae4945e4aee44f1533c181c808bf5ec9e44a700f2a",
         "output": {
           "WIDTH": " INPUT_WIDTH * 2",
           "HEIGHT": "INPUT_HEIGHT * 2"
@@ -9201,7 +9201,7 @@
       "level": "situational",
       "source": {
         "path": "src/Effects/RAVU/RAVU_Lite_R2.hlsl",
-        "sha256": "361260c95acc1078d0189e32f2b9e5f24967af1562d9a3bad84f8e592d4a45c6",
+        "sha256": "cfd94dbb65dd5ebbe485f587cdf769ad7b71153a670e9a784e50fe62d8cca338",
         "output": {
           "WIDTH": " INPUT_WIDTH * 2",
           "HEIGHT": "INPUT_HEIGHT * 2"
@@ -9262,7 +9262,7 @@
       "level": "situational",
       "source": {
         "path": "src/Effects/RAVU/RAVU_Lite_R3.hlsl",
-        "sha256": "996b5ad1086989197ce964978c0db2731bfc0ae9fc6a96c945bd458f8777657d",
+        "sha256": "58e394128698b1ffd6a62b8b528cbdb4d47a9da9dc6778716b5b2966c1e7166c",
         "output": {
           "WIDTH": " INPUT_WIDTH * 2",
           "HEIGHT": "INPUT_HEIGHT * 2"
@@ -9323,7 +9323,7 @@
       "level": "situational",
       "source": {
         "path": "src/Effects/RAVU/RAVU_Lite_R4.hlsl",
-        "sha256": "1f07f1cc3aadfc6f31c212b931510b649bca79bb9d03ed615d6fe9f12ee8ae8c",
+        "sha256": "15ed74d2c56fafeeca313879bc9f7f067673a381a420f097f26555089cc02f12",
         "output": {
           "WIDTH": " INPUT_WIDTH * 2",
           "HEIGHT": "INPUT_HEIGHT * 2"
@@ -9384,7 +9384,7 @@
       "level": "situational",
       "source": {
         "path": "src/Effects/RAVU/RAVU_R2_RGB.hlsl",
-        "sha256": "0fc353bdb172d61b9986f4ccf1e013462c84b28b10e4728d62ab40ea1748ca6b",
+        "sha256": "e50ef0423f85d0a149b48f4c635f71b1a5915bf9d07675a5a583a9b807a93dd3",
         "output": {
           "WIDTH": " INPUT_WIDTH * 2",
           "HEIGHT": "INPUT_HEIGHT * 2"
@@ -9445,7 +9445,7 @@
       "level": "situational",
       "source": {
         "path": "src/Effects/RAVU/RAVU_R2.hlsl",
-        "sha256": "e5ad4d4c03a8bbf5765fa3309bc56aab779947f0982aa4af62ebdeedf5f42eeb",
+        "sha256": "6915dd381de8d8146068a1f9472ee29b99363244b5ed62340c199d733dad7f69",
         "output": {
           "WIDTH": " INPUT_WIDTH * 2",
           "HEIGHT": "INPUT_HEIGHT * 2"
@@ -9506,7 +9506,7 @@
       "level": "situational",
       "source": {
         "path": "src/Effects/RAVU/RAVU_R3_RGB.hlsl",
-        "sha256": "268cee7410cb60e4745ad409e6e57c158cdbfacb2424059c50948e1b0b159298",
+        "sha256": "165c15dacdcc5305014f438a02daae37b7ab4edd5291bba4a450365fa7a9a675",
         "output": {
           "WIDTH": " INPUT_WIDTH * 2",
           "HEIGHT": "INPUT_HEIGHT * 2"
@@ -9567,7 +9567,7 @@
       "level": "situational",
       "source": {
         "path": "src/Effects/RAVU/RAVU_R3.hlsl",
-        "sha256": "84379b9d1f37104b12d7fe3dfe49e17cf45a70bff420df4c5424d0397ad4e329",
+        "sha256": "71f4334ad49b3c63b6fb3a2553d842324fd4a79a2c765ff14c10ed1def6106c2",
         "output": {
           "WIDTH": " INPUT_WIDTH * 2",
           "HEIGHT": "INPUT_HEIGHT * 2"
@@ -9628,7 +9628,7 @@
       "level": "situational",
       "source": {
         "path": "src/Effects/RAVU/RAVU_R4_RGB.hlsl",
-        "sha256": "7a891519cf3265927eac8373a242d031c525f9ffbff2a451cdbaaaa7511da964",
+        "sha256": "2bcdc9bdc4d9e12e041323bd6f12f01bec79c92ae33ce511641b90f1b62d8700",
         "output": {
           "WIDTH": " INPUT_WIDTH * 2",
           "HEIGHT": "INPUT_HEIGHT * 2"
@@ -9689,7 +9689,7 @@
       "level": "situational",
       "source": {
         "path": "src/Effects/RAVU/RAVU_R4.hlsl",
-        "sha256": "dcc2ce3cfc8132c9ead5eac0bc5fe83a52414b66b7eddba7ea2e74b0211e36b0",
+        "sha256": "afcca23e789848472d91f44547fa0481716027a7e4045d452b97d267fa7d4339",
         "output": {
           "WIDTH": " INPUT_WIDTH * 2",
           "HEIGHT": "INPUT_HEIGHT * 2"
@@ -9750,7 +9750,7 @@
       "level": "situational",
       "source": {
         "path": "src/Effects/RAVU/RAVU_Zoom_AR_R2_RGB.hlsl",
-        "sha256": "943887e7fd46b692baf8eed508f6b3b07f5187fd1c333f81c1754bfb44130f73",
+        "sha256": "a9bb80841d4879440de6c9f02c131bc0787674e445bc4cd1e719c65d617306a5",
         "output": {
           "mode": "group-output-size"
         },
@@ -9810,7 +9810,7 @@
       "level": "situational",
       "source": {
         "path": "src/Effects/RAVU/RAVU_Zoom_AR_R2.hlsl",
-        "sha256": "9ec0c239729facbc3973e08260c98d89fe368bdebe0462565c0876bef2697ee3",
+        "sha256": "ad22569342ff94f5abe04e24295ea1c3f2402c64dd4d816e1bad552959cfa727",
         "output": {
           "mode": "group-output-size"
         },
@@ -9870,7 +9870,7 @@
       "level": "situational",
       "source": {
         "path": "src/Effects/RAVU/RAVU_Zoom_AR_R3_RGB.hlsl",
-        "sha256": "d307d21e8c29cf46003f332e49d0e7653101f58d34b383ea8519d7e26b175ab7",
+        "sha256": "d3fc93f0d421b498f09ca77754c7661462dcf98557b8957e11f094628f3bcbd9",
         "output": {
           "mode": "group-output-size"
         },
@@ -9930,7 +9930,7 @@
       "level": "situational",
       "source": {
         "path": "src/Effects/RAVU/RAVU_Zoom_AR_R3.hlsl",
-        "sha256": "8e32f3f9be50e86a204131fb4fb3a6594b07621ebd5b26217dbd3fdb2ec64cba",
+        "sha256": "075743d6c87b3dac62ed07afc1c748fed38bd2c81fb63ad65a1ade0fbbbc47fa",
         "output": {
           "mode": "group-output-size"
         },
@@ -9990,7 +9990,7 @@
       "level": "situational",
       "source": {
         "path": "src/Effects/RAVU/RAVU_Zoom_R2_RGB.hlsl",
-        "sha256": "9c64b1ece5a6893f130947e902610db48ae83e2525e040aa9ff7cf92fcda4af7",
+        "sha256": "492f23a9c83004d688dee0ea61bc8f07e7a3282c2c845de17a2ede53bb9f292f",
         "output": {
           "mode": "group-output-size"
         },
@@ -10050,7 +10050,7 @@
       "level": "situational",
       "source": {
         "path": "src/Effects/RAVU/RAVU_Zoom_R2.hlsl",
-        "sha256": "28f5498a5d9e2588c5db332b4c002a99f31b1b5a4fbbeaae10f4be2ae2dd810c",
+        "sha256": "b4825bd8d3188f9c1c4ca8a08d138f2a9f6639d2a410b4e58d8b1c03ff55ffdb",
         "output": {
           "mode": "group-output-size"
         },
@@ -10110,7 +10110,7 @@
       "level": "situational",
       "source": {
         "path": "src/Effects/RAVU/RAVU_Zoom_R3_RGB.hlsl",
-        "sha256": "b7f1aad6cbf6d2b0090cdf73e66b256429037a75ac13f3ecba017b1c918170a1",
+        "sha256": "c9cb69ac0274bc9e89f179dc26bb90a24e2643c85edf645364b10344aa2760f4",
         "output": {
           "mode": "group-output-size"
         },
@@ -10170,7 +10170,7 @@
       "level": "situational",
       "source": {
         "path": "src/Effects/RAVU/RAVU_Zoom_R3.hlsl",
-        "sha256": "e7c4fd86c013a104cceca530d993f3717a13b9d69462af0ca6ab77e7b717f810",
+        "sha256": "28e1839d0881d531b840b71e969e13aea938d73ddefc720bace11fca028bde56",
         "output": {
           "mode": "group-output-size"
         },
@@ -10230,7 +10230,7 @@
       "level": "first_try",
       "source": {
         "path": "src/Effects/SGSR.hlsl",
-        "sha256": "05e818e495eac7b83f3ebdef6afbb7880876478b6492ca2e8a537a8aa7c3fc93",
+        "sha256": "34349fda9674b6ffd256ef62cd948a1222108ef88f49defdfff43b415c8b6d73",
         "output": {
           "mode": "group-output-size"
         },
@@ -10305,7 +10305,7 @@
       "level": "first_try",
       "source": {
         "path": "src/Effects/Sharpen/AdaptiveSharpen.hlsl",
-        "sha256": "0f1d8998391255b4ee6270ea127586d6a2bb14e0c224476f7a652f79062c8c37",
+        "sha256": "dc7465d1b69346bd92431109e98e7a33e0423474ea2b2c4eb5090a1c191e1501",
         "output": {
           "WIDTH": "INPUT_WIDTH",
           "HEIGHT": "INPUT_HEIGHT"
@@ -10374,7 +10374,7 @@
       "level": "situational",
       "source": {
         "path": "src/Effects/Sharpen/FineSharp.hlsl",
-        "sha256": "4e9ef78b04d82bb4f4faebc186f4039ac3476e379b660cf65f63c7deec6221af",
+        "sha256": "d093c7dc9f2001fd28e5c5096d9393d3568813abb0f2e399ee8bb21147e4889d",
         "output": {
           "WIDTH": "INPUT_WIDTH",
           "HEIGHT": "INPUT_HEIGHT"
@@ -10468,7 +10468,7 @@
       "level": "first_try",
       "source": {
         "path": "src/Effects/Sharpen/LCAS.hlsl",
-        "sha256": "c977386c19b359cef2a9f147738839878372faef20c04799ce1a45e5916c060c",
+        "sha256": "5dd7f70f3956482d21bea0424c2bf4d9b39d048d4f296c2134d625baf7db4081",
         "output": {
           "mode": "group-output-size"
         },
@@ -10536,7 +10536,7 @@
       "level": "first_try",
       "source": {
         "path": "src/Effects/Sharpen/LumaSharpen.hlsl",
-        "sha256": "b01e7d3822ee25ed1760967cda1e38c0a1cc5919214d78b6435e058d70bf22b5",
+        "sha256": "a868a28f86d432bf7b2e3ff69304539cc801a17cf636c68bc7c9da84e006aedb",
         "output": {
           "WIDTH": "INPUT_WIDTH",
           "HEIGHT": "INPUT_HEIGHT"
@@ -10635,7 +10635,7 @@
       "level": "advanced",
       "source": {
         "path": "src/Effects/SMAA/SMAA_4x_Experimental.hlsl",
-        "sha256": "9663d032ed3032292976c162ada1dda2c3441692db9ad561773cb54633c94988",
+        "sha256": "5620c1c7eabc9fd53a0dc4b9edfee0568e20920bbca29926d8d24475bfa61b9a",
         "output": {
           "WIDTH": "INPUT_WIDTH",
           "HEIGHT": "INPUT_HEIGHT"
@@ -10716,7 +10716,7 @@
       "level": "advanced",
       "source": {
         "path": "src/Effects/SMAA/SMAA_4x_NoJitter_Experimental.hlsl",
-        "sha256": "888c1550ebf42224c1a31916c094c3f764f3a2a34722179e4e2c4444c9bb5935",
+        "sha256": "bd8dde30bc1c67e8f9bee38655b7c10b5d2d4c8c0e4c6be67495e330631e17a5",
         "output": {
           "WIDTH": "INPUT_WIDTH",
           "HEIGHT": "INPUT_HEIGHT"
@@ -10798,7 +10798,7 @@
       "level": "first_try",
       "source": {
         "path": "src/Effects/SMAA/SMAA_High.hlsl",
-        "sha256": "622974c3b8818e22a82b9c47ed0f0707cd66dd1ad2f8e92c1c938d1e59601830",
+        "sha256": "b95ac51fa09f7269b0c9548ea0881ffdb38d598ecb30379eaf7956864197cbe1",
         "output": {
           "WIDTH": "INPUT_WIDTH",
           "HEIGHT": "INPUT_HEIGHT"
@@ -10858,7 +10858,7 @@
       "level": "situational",
       "source": {
         "path": "src/Effects/SMAA/SMAA_Low.hlsl",
-        "sha256": "864fd147ffefaf181a3e62c2eef048f18750d5308ed2bf8054e1bbb54e752088",
+        "sha256": "3919af6b1de68d462eae68dcad42cf16965ef4cb0bddd6b2be2fef7b00a34682",
         "output": {
           "WIDTH": "INPUT_WIDTH",
           "HEIGHT": "INPUT_HEIGHT"
@@ -10917,7 +10917,7 @@
       "level": "situational",
       "source": {
         "path": "src/Effects/SMAA/SMAA_Medium.hlsl",
-        "sha256": "1203a84b3ec3e21becd610f166f59a16c7d2b31515c82bebf902ec4439edf0de",
+        "sha256": "d1decb370017be0b7f3eff788fa10e8ded609149127ee9278ec02781312ce37f",
         "output": {
           "WIDTH": "INPUT_WIDTH",
           "HEIGHT": "INPUT_HEIGHT"
@@ -10976,7 +10976,7 @@
       "level": "advanced",
       "source": {
         "path": "src/Effects/SMAA/SMAA_T2x_Experimental.hlsl",
-        "sha256": "fabadfb4f6102be964c4a8cc74f9709313a1d77a8ab060d1c1681dd2fb348f01",
+        "sha256": "e4af085626d877122c745412e5539530da5244791ecd37ffb11acb3449473926",
         "output": {
           "WIDTH": "INPUT_WIDTH",
           "HEIGHT": "INPUT_HEIGHT"
@@ -11057,7 +11057,7 @@
       "level": "advanced",
       "source": {
         "path": "src/Effects/SMAA/SMAA_T2x_NoJitter_Experimental.hlsl",
-        "sha256": "f8b2846bb711bd90f054b94bde1418f4320efbbdd6b9ea12fd5c998efc6383c4",
+        "sha256": "f0e3f5f39239ab301b81f6f7c4d23644359507fb1b263c26ddd9afa3516402dc",
         "output": {
           "WIDTH": "INPUT_WIDTH",
           "HEIGHT": "INPUT_HEIGHT"
@@ -11139,7 +11139,7 @@
       "level": "situational",
       "source": {
         "path": "src/Effects/SMAA/SMAA_Ultra.hlsl",
-        "sha256": "944e77fc8b3065ff8072db7075748c15d7c50131be0704b14fa0c62476727ede",
+        "sha256": "619b937c4c2e7e426755669c6b990a4cb27bee25062858ac903b98efe333b486",
         "output": {
           "WIDTH": "INPUT_WIDTH",
           "HEIGHT": "INPUT_HEIGHT"
@@ -11198,7 +11198,7 @@
       "level": "situational",
       "source": {
         "path": "src/Effects/SSimDownscaler.hlsl",
-        "sha256": "1090d2695d3b2fa938127de72d8f6b005c12f7960cddc0e0205173a6f09927db",
+        "sha256": "5741415ea76516a2a52ec6a72741c66fade6ad3fc70545b41498330ca4a1a6da",
         "output": {
           "mode": "group-output-size"
         },
@@ -11263,7 +11263,7 @@
       "level": "situational",
       "source": {
         "path": "src/Effects/xBR/xBR_2x.hlsl",
-        "sha256": "89a30836d7c108189844fa3f347bdd81e2f3db6ea794dba9ab57bf54b98c85a0",
+        "sha256": "62f90d26fda9f7650ad3dd5db2eeecb3ddf69da83f236197a74cf3644173b0e6",
         "output": {
           "WIDTH": "INPUT_WIDTH * 2",
           "HEIGHT": "INPUT_HEIGHT * 2"
@@ -11374,7 +11374,7 @@
       "level": "situational",
       "source": {
         "path": "src/Effects/xBR/xBR_3x.hlsl",
-        "sha256": "1af038fc7c473fb10b8eb7abd8a237667af55f521dbcc79dc1ac8195ce272dca",
+        "sha256": "8c6d500521aa184284a7912db7da284653f68d0bdc03baa38de96d5610913752",
         "output": {
           "WIDTH": "INPUT_WIDTH * 3",
           "HEIGHT": "INPUT_HEIGHT * 3"
@@ -11485,7 +11485,7 @@
       "level": "situational",
       "source": {
         "path": "src/Effects/xBR/xBR_4x.hlsl",
-        "sha256": "bb940c969716e3fc42dce8abf2a4758f1eed22ad55a609607070f263e9dedc59",
+        "sha256": "7ba392680ed896f4fd2a0ab96dafdb12bea7ad349b5f6986afc3ac8e769be356",
         "output": {
           "WIDTH": "INPUT_WIDTH * 4",
           "HEIGHT": "INPUT_HEIGHT * 4"
@@ -11596,7 +11596,7 @@
       "level": "situational",
       "source": {
         "path": "src/Effects/xBR/xBR_NoBlend_3x.hlsl",
-        "sha256": "36efe001aefd588d0163a454746507b262eb8673032f70fa08c67907c4c13121",
+        "sha256": "ea3ffa4d82ef5770042780922cb741fb7e4995a855b33834f6731b3f944e51fd",
         "output": {
           "WIDTH": "INPUT_WIDTH * 3",
           "HEIGHT": "INPUT_HEIGHT * 3"
@@ -11673,7 +11673,7 @@
       "level": "situational",
       "source": {
         "path": "src/Effects/xBR/xBR_Hybrid_2x.hlsl",
-        "sha256": "ed2fa59a09bc2b0afa4e208bd139a03d6404b8cce725f9efe398234533906928",
+        "sha256": "fe5e4f4550f28434daba6de545ab678dce933fa504e81f8eae878c53df647366",
         "output": {
           "WIDTH": "INPUT_WIDTH * 2",
           "HEIGHT": "INPUT_HEIGHT * 2"
@@ -11740,7 +11740,7 @@
       "level": "situational",
       "source": {
         "path": "src/Effects/xBRZ/xBRZ_2x.hlsl",
-        "sha256": "5fff9ff10c37abdd3d390bd39bf7d28d061243b16c0e3da774251a13216ae211",
+        "sha256": "b8e6a30a8920836f3aedaf1f76c9499049d130362a7a4f40d90731c5337dc533",
         "output": {
           "WIDTH": "INPUT_WIDTH * 2",
           "HEIGHT": "INPUT_HEIGHT * 2"
@@ -11797,7 +11797,7 @@
       "level": "situational",
       "source": {
         "path": "src/Effects/xBRZ/xBRZ_3x.hlsl",
-        "sha256": "45f207f1eaeee5f89902bbab4e50931a1f5b413e08c6cf2ab83f5cdacc4b0713",
+        "sha256": "34087ec43750b4860fa347412099f6906c1acb054ba26d41440f9daeab9e1fd9",
         "output": {
           "WIDTH": "INPUT_WIDTH * 3",
           "HEIGHT": "INPUT_HEIGHT * 3"
@@ -11854,7 +11854,7 @@
       "level": "situational",
       "source": {
         "path": "src/Effects/xBRZ/xBRZ_4x.hlsl",
-        "sha256": "b187aff5634e03623d8f802c0df2f26fa36bc37e65e4db30d84e919862153f7c",
+        "sha256": "3828289541db89d2f3e8f299d7e4a59aeb2cfc70a36364a6d205d8128e6dc075",
         "output": {
           "WIDTH": "INPUT_WIDTH * 4",
           "HEIGHT": "INPUT_HEIGHT * 4"
@@ -11911,7 +11911,7 @@
       "level": "situational",
       "source": {
         "path": "src/Effects/xBRZ/xBRZ_5x.hlsl",
-        "sha256": "7ae3dceb601042aa076db99edde4a825b8984023ec9ccb0ac7041b5f1c8333a1",
+        "sha256": "51a884bce12e0105535cf57a128c1f64a95b415dd32f77ccf40610efc1aeaf58",
         "output": {
           "WIDTH": "INPUT_WIDTH * 5",
           "HEIGHT": "INPUT_HEIGHT * 5"
@@ -11968,7 +11968,7 @@
       "level": "situational",
       "source": {
         "path": "src/Effects/xBRZ/xBRZ_6x.hlsl",
-        "sha256": "c32ee0484ba280c10305b4a7c672589bd16ac2d23ff2340ba9b75f55974b991b",
+        "sha256": "a0da1eb8f22b09374554a827586d54472b86033012a09161e8783f5cf71aeb36",
         "output": {
           "WIDTH": "INPUT_WIDTH * 6",
           "HEIGHT": "INPUT_HEIGHT * 6"
@@ -12025,7 +12025,7 @@
       "level": "situational",
       "source": {
         "path": "src/Effects/xBRZ/xBRZ_Freescale.hlsl",
-        "sha256": "03e7a0f50de49f11b57ff21a0d72fd396cc963a3be31b346616c6c49d7477597",
+        "sha256": "4709e2eef4c23d1a1d5d5b44d79540f64bdeedc38b5deb7802b495b07b7576ca",
         "output": {
           "mode": "group-output-size"
         },
@@ -12081,7 +12081,7 @@
       "level": "advanced",
       "source": {
         "path": "src/Effects/XeSS/XeSS_SR.hlsl",
-        "sha256": "dda9dd2189e558631656d857f3ba6f8ee750b842b56c6beff3bc9a58e3c6b997",
+        "sha256": "f38c4bb314c70a8e92a44470ba4ebbadd57fd90054a96840795973db3e940352",
         "output": {
           "mode": "group-output-size"
         },
@@ -12190,7 +12190,7 @@
       "level": "advanced",
       "source": {
         "path": "src/Effects/XeSSFG/XeSS_FrameGeneration.hlsl",
-        "sha256": "556d711159f95167048f9c2ebb9b9b34d6295b9ba92072ec83715264175f14c0",
+        "sha256": "a471997157042634c8517f4e343da01a281a51745911778ed4ab4070e13b269b",
         "output": {
           "WIDTH": "INPUT_WIDTH",
           "HEIGHT": "INPUT_HEIGHT"
@@ -12312,7 +12312,7 @@
       "level": "situational",
       "source": {
         "path": "src/Effects/RTXVideo/RTXVideo_Denoise.hlsl",
-        "sha256": "0f4d2ff2c37fc0e94988d1509bf06831d87bb1a427bc2b5a69ed9eb311b62b28",
+        "sha256": "e653932480e364ba3ccac7382aece56267b2c95cd73871733a160723378a44d4",
         "output": {
           "WIDTH": "INPUT_WIDTH",
           "HEIGHT": "INPUT_HEIGHT"
@@ -12477,7 +12477,7 @@
       "level": "advanced",
       "source": {
         "path": "src/Effects/Color/HDR_to_SDR.hlsl",
-        "sha256": "9d7fab5875788b1a2664ae7c61bd9be2f07f6b3a6dc821f6544862a6c9f06f10",
+        "sha256": "80f2ac76ee1f663865d1118cc6ce93808a0686abd263880b37ef9b1abd72c996",
         "output": {
           "WIDTH": "INPUT_WIDTH",
           "HEIGHT": "INPUT_HEIGHT"
@@ -12591,7 +12591,7 @@
       "level": "advanced",
       "source": {
         "path": "src/Effects/Color/SDR_to_HDR.hlsl",
-        "sha256": "8F48818541A8421D8C9D5377DB5A5352E9E9FDDB96CC909BA131A4E5302FB925",
+        "sha256": "473c9796d2620ac61d17daf9cd12f0d9fd0e3d16e692ca4ac4fd616aa9a7cc2a",
         "output": {
           "WIDTH": "INPUT_WIDTH",
           "HEIGHT": "INPUT_HEIGHT"
