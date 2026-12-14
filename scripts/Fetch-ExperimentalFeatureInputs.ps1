@@ -73,7 +73,7 @@ try {
 
     $dlss = Join-Path $dep 'DLSS'
     Get-Sparse 'https://github.com/NVIDIA/DLSS.git' $dlss 'main' @(
-        'include', 'lib/Windows_x86_64/x64', 'LICENSE.txt') (Join-Path $dlss 'include\nvsdk_ngx.h')
+        'include', 'lib/Windows_x86_64/x64') (Join-Path $dlss 'include\nvsdk_ngx.h')
     Copy-Official 'nvngx_dlss.dll' (Join-Path $dlss 'lib\Windows_x86_64\rel\nvngx_dlss.dll') `
         'BE6E434A94CA32499515EB62CA0E6C274526055D568D0426E4C652DCDFB6EE6E'
     Copy-Official 'NVIDIA-DLSS-LICENSE.txt' (Join-Path $dlss 'LICENSE.txt') ''
@@ -94,7 +94,7 @@ try {
 
     $fsr3 = Join-Path $dep 'FSR-SDK-v2.3.0'
     Get-Sparse 'https://github.com/GPUOpen-LibrariesAndSDKs/FidelityFX-SDK.git' $fsr3 'v2.3.0' @(
-        'Kits/FidelityFX', '3rdpartynotice.md') (Join-Path $fsr3 'Kits\FidelityFX\framegeneration\include\ffx_framegeneration.h')
+        'Kits/FidelityFX') (Join-Path $fsr3 'Kits\FidelityFX\framegeneration\include\ffx_framegeneration.h')
     Copy-Official 'amd_fidelityfx_loader_dx12.dll' (Join-Path $fsr3 'Kits\FidelityFX\signedbin\amd_fidelityfx_loader_dx12.dll') `
         'E2D85AA05A9BD9ED8B38935FDF5199372CCA6F74C12015143BB6F945EE1608AA'
     Copy-Official 'amd_fidelityfx_framegeneration_dx12.dll' (Join-Path $fsr3 'Kits\FidelityFX\signedbin\amd_fidelityfx_framegeneration_dx12.dll') `
