@@ -72,7 +72,7 @@ try {
     }
 
     $dlss = Join-Path $dep 'DLSS'
-    Get-Sparse 'https://github.com/NVIDIA/DLSS.git' $dlss 'master' @(
+    Get-Sparse 'https://github.com/NVIDIA/DLSS.git' $dlss 'main' @(
         'include', 'lib/Windows_x86_64/x64', 'LICENSE.txt') (Join-Path $dlss 'include\nvsdk_ngx.h')
     Copy-Official 'nvngx_dlss.dll' (Join-Path $dlss 'lib\Windows_x86_64\rel\nvngx_dlss.dll') `
         'BE6E434A94CA32499515EB62CA0E6C274526055D568D0426E4C652DCDFB6EE6E'
