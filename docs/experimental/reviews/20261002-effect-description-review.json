@@ -5213,7 +5213,7 @@
       "level": "diagnostic",
       "source": {
         "path": "src/Effects/Diagnostics/FrameGuidance_Confidence.hlsl",
-        "sha256": "ed68d2f7cfe62646c23bbbe346c709545ef4995b23837c9cb29d3e3500993e2a",
+        "sha256": "dbacd5f2d30bdf29f7b02243c12aa5cf95c970d4a897aceb279da9c4edbb1d75",
         "output": {
           "WIDTH": "INPUT_WIDTH",
           "HEIGHT": "INPUT_HEIGHT"
@@ -5306,7 +5306,7 @@
       "level": "diagnostic",
       "source": {
         "path": "src/Effects/Diagnostics/FrameGuidance_Motion.hlsl",
-        "sha256": "56dd18b685513fca8866c076d3dfba8e1824fad26e16e76fc080501840676327",
+        "sha256": "3ae9b4340f302baaf49a65533890c0e8382e3b0b5019e0edf718896a6fe0f293",
         "output": {
           "WIDTH": "INPUT_WIDTH",
           "HEIGHT": "INPUT_HEIGHT"
@@ -5409,7 +5409,7 @@
       "level": "advanced",
       "source": {
         "path": "src/Effects/DLSS/DLSS_SR.hlsl",
-        "sha256": "4ae29ba1ec888401bb6b01671667681b87e61e69bd6389373568545a11c12abb",
+        "sha256": "ea548466e581131fa031d57d1a68f7b64e6ce1bf18018ac1d13c405a1e9c2696",
         "output": {
           "mode": "group-output-size"
         },
@@ -5532,7 +5532,7 @@
       "level": "advanced",
       "source": {
         "path": "src/Effects/DLSSFG/DLSS_FrameGeneration.hlsl",
-        "sha256": "8243ee9767f1d45a2923453fc794d4a276ef698372baaef886008166eed8b08c",
+        "sha256": "2c096ec7a965cbbdeba7a1a4566f09faeda9e8d4ce928ace06b925618032754d",
         "output": {
           "WIDTH": "INPUT_WIDTH",
           "HEIGHT": "INPUT_HEIGHT"
@@ -5668,7 +5668,7 @@
       "level": "advanced",
       "source": {
         "path": "src/Effects/DLSSNR/DLSSNR_AI_Filter.hlsl",
-        "sha256": "ee3f1f5be9c63bb4ab82a8b191f2e34a31833d1dbe8c2f1ef72225cf21bdf604",
+        "sha256": "4a0b1e043c756a8c70ad548b8668a3a03581b6318f174b734c70458fc4b6d052",
         "output": {
           "WIDTH": "INPUT_WIDTH",
           "HEIGHT": "INPUT_HEIGHT"
@@ -6614,7 +6614,7 @@
       "level": "advanced",
       "source": {
         "path": "src/Effects/FSR2/FSR2_SR.hlsl",
-        "sha256": "9d323f095e99aa241660dd9082e4502d569b82ecdc05f3952e3999753f31d485",
+        "sha256": "d2bf33d64b266d156c15dba54876873060e858598c4e99060fd4e1e78b282201",
         "output": {
           "mode": "group-output-size"
         },
@@ -6717,7 +6717,7 @@
       "level": "advanced",
       "source": {
         "path": "src/Effects/FSR3/FSR3_SR.hlsl",
-        "sha256": "3a82aa445b24b76d737c4a629d6cefe695ad2d33ea7a470581057d05a1cec5f8",
+        "sha256": "34fc7182c508e74f09d1813c00e0a9a9970fee0a87a0be421b505e6d4be7658d",
         "output": {
           "mode": "group-output-size"
         },
@@ -6820,7 +6820,7 @@
       "level": "advanced",
       "source": {
         "path": "src/Effects/FSR4/FSR4_SR.hlsl",
-        "sha256": "11d95f015627fea173ab5aa61917ec3405275831248427f63a872b6d88bc9850",
+        "sha256": "46378b5ace9fae68076eba388609b42876bc171e4f7d6cdd20876126fedfde6f",
         "output": {
           "mode": "group-output-size"
         },
@@ -12081,7 +12081,7 @@
       "level": "advanced",
       "source": {
         "path": "src/Effects/XeSS/XeSS_SR.hlsl",
-        "sha256": "f38c4bb314c70a8e92a44470ba4ebbadd57fd90054a96840795973db3e940352",
+        "sha256": "223bf8284e41b2f118a43f035c5bb7a4953e79db1129b2522c6a5acd0133ac74",
         "output": {
           "mode": "group-output-size"
         },
@@ -12190,7 +12190,7 @@
       "level": "advanced",
       "source": {
         "path": "src/Effects/XeSSFG/XeSS_FrameGeneration.hlsl",
-        "sha256": "a471997157042634c8517f4e343da01a281a51745911778ed4ab4070e13b269b",
+        "sha256": "ea11a6a0fa911da2ac14d6f7e5c0dc30b9bdba3ddc20c6a6aab9f53d21280602",
         "output": {
           "WIDTH": "INPUT_WIDTH",
           "HEIGHT": "INPUT_HEIGHT"
@@ -12403,7 +12403,7 @@
       "level": "situational",
       "source": {
         "path": "src/Effects/RTXVideo/RTXVideo_VSR.hlsl",
-        "sha256": "f22b731ac8231a7d7931c93d3eef9b63501cb00b39caae2576daa16adba78aa5",
+        "sha256": "ba22335376f5630eb8c3a034b771e5aa13b4f4418853ee04c3fe9285812cf6d2",
         "output": {
           "mode": "group-output-size"
         },
@@ -12687,7 +12687,7 @@
       "level": "situational",
       "source": {
         "path": "src/Effects/RTXVideo/RTXVideo_HDR.hlsl",
-        "sha256": "270f280981e9eca2f8862dbbb20910d44ba01af080d7bea7697e593b291d9d20",
+        "sha256": "3c3f17cdcea1f88b90c2aae48339e8d373113c0a140cbb404ff79ee2c466ec5a",
         "output": {
           "WIDTH": "INPUT_WIDTH",
           "HEIGHT": "INPUT_HEIGHT"

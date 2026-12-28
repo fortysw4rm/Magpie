@@ -1,5 +1,5 @@
 #Requires -Version 5.1
-# Stages the x64 SDKs for the official v0.7.1-experimental feature set.
+# Stages the x64 SDKs for the official v0.7.2-experimental feature set.
 # Headers and import libraries come from public NVIDIA, AMD, and Intel repositories.
 # Runtime DLLs and license files are copied from the public Magpie experimental
 # package and checked against the hashes this repository already pins.
@@ -9,7 +9,7 @@ $dep = [IO.Path]::GetFullPath((Join-Path (Split-Path $repoRoot -Parent) 'depende
 $env:GIT_TERMINAL_PROMPT = '0'
 & (Join-Path $PSScriptRoot 'Fetch-NvidiaVfxBuildInputs.ps1')
 
-$zip = [IO.Path]::GetFullPath((Join-Path $dep 'NVIDIA-VFX-SDK-1.3.0.0-windows-x64\v0.7.1-experimental-Magpie-Experimental-x64.zip'))
+$zip = [IO.Path]::GetFullPath((Join-Path $dep 'NVIDIA-VFX-SDK-1.3.0.0-windows-x64\v0.7.2-experimental-Magpie-Experimental-x64.zip'))
 if (!(Test-Path -LiteralPath $zip)) { throw "Official package was not staged: $zip" }
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 $archive = [IO.Compression.ZipFile]::OpenRead($zip)
@@ -163,6 +163,62 @@ try {
         New-Item -ItemType Directory -Path $optical -Force | Out-Null
         Copy-Item (Join-Path $opticalClone 'inc\nvofapi\nvOpticalFlow*.h') -Destination $optical
     }
+
+    $amdRuntime = [IO.Path]::GetFullPath((Join-Path $dep 'dlssnr-amd-runtime'))
+    $amdPrefix = 'Magpie-Experimental-x64/dlssnr-amd/'
+    $amdRoot = $amdRuntime.TrimEnd('\') + '\'
+    foreach ($entry in $archive.Entries) {
+        if (!$entry.FullName.StartsWith($amdPrefix) -or $entry.FullName.EndsWith('/')) { continue }
+        $relative = $entry.FullName.Substring($amdPrefix.Length).Replace('/', '\')
+        if ($relative.Contains('..')) { throw "Unexpected AMD runtime path: $($entry.FullName)" }
+        $destination = [IO.Path]::GetFullPath((Join-Path $amdRuntime $relative))
+        if (!$destination.StartsWith($amdRoot, [StringComparison]::OrdinalIgnoreCase)) {
+            throw "AMD runtime path escaped the destination: $($entry.FullName)"
+        }
+        New-Item -ItemType Directory -Path (Split-Path $destination -Parent) -Force | Out-Null
+        $inputStream = $entry.Open()
+        try {
+            $outputStream = [IO.File]::Create($destination)
+            try { $inputStream.CopyTo($outputStream) } finally { $outputStream.Dispose() }
+        } finally { $inputStream.Dispose() }
+    }
+    foreach ($required in @(
+        'dlssnr_core.dll', 'dlssnr_extract_model.exe', 'LICENSE-DLSSNR-AMD.txt',
+        'shaders\shader-constants.txt', 'aco\rdna4\shell-aliases.txt', 'aco\rdna3\shell-aliases.txt')) {
+        if (!(Test-Path -LiteralPath (Join-Path $amdRuntime $required) -PathType Leaf)) {
+            throw "Official package is missing dlssnr-amd\$required"
+        }
+    }
+
+    $frayxel = Join-Path $dep 'frayxel-fg-runtime'
+    Copy-Official 'frayxel_gpu.dll' (Join-Path $frayxel 'frayxel_gpu.dll') `
+        'B94F3DACC6081A7702DE9B7ACDB299A7154094899E7B0A6461B199434CB59DE2'
+    Copy-Official 'LICENSE-FRAYXEL.txt' (Join-Path $frayxel 'LICENSE-FRAYXEL.txt') `
+        '0BCC5B82F1AFF5C8B380F990A13A3390D46C4EBDF8DC8756AB421E2F4A76148B'
+    $frayxelCommit = 'c521d94e5938d9e748e6fac88414f76c2985f93e'
+    $frayxelHeaders = @{
+        'frayxel.h' = '2EDA762EE7E7B61024376DB60736501885AA86194607820E9386DA014B27B099'
+        'frayxel_rt.h' = 'C2628124AD9BF96FA99D6DD0A77EE573507AA71C72A725BFB9B277FC6FD5ACFE'
+        'frayxel_rt_d3d11.h' = '9F035323A8A2C9EC5EA9AE397C415AE68D12601540B529A5A9C1CFDED9D431B6'
+    }
+    foreach ($name in $frayxelHeaders.Keys) {
+        $destination = Join-Path $frayxel "include\$name"
+        $expected = $frayxelHeaders[$name]
+        if ((Test-Path -LiteralPath $destination) -and
+            ((Get-FileHash -LiteralPath $destination -Algorithm SHA256).Hash -eq $expected)) { continue }
+        New-Item -ItemType Directory -Path (Split-Path $destination -Parent) -Force | Out-Null
+        $temporary = "$destination.download"
+        & curl.exe -fsSL --retry 5 --retry-all-errors -L -o $temporary `
+            "https://raw.githubusercontent.com/shiquc/Frayxel-Frame-Generation/$frayxelCommit/native/$name"
+        if ($LASTEXITCODE -ne 0) { throw "Frayxel header download failed: $name" }
+        $hash = (Get-FileHash -LiteralPath $temporary -Algorithm SHA256).Hash
+        if ($hash -ne $expected) { throw "Frayxel header hash mismatch: $name is $hash" }
+        Move-Item -LiteralPath $temporary -Destination $destination -Force
+    }
+
+    $laminar = Join-Path $dep 'laminar'
+    Get-Sparse 'https://github.com/SAOG0721/Laminar.git' $laminar 'v0.5.0' @(
+        'include', 'src', 'shaders') (Join-Path $laminar 'include\laminar\laminar_engine.h')
 } finally { $archive.Dispose() }
 
 Write-Output "Experimental x64 SDK inputs ready: $dep"

@@ -100,6 +100,15 @@ if args.platform == "x64":
     opticalSdkDir = os.path.join(dependencies, "NVIDIAOpticalFlowSDK")
     if os.path.isfile(os.path.join(opticalSdkDir, "nvOpticalFlowD3D12.h")):
         add_feature(f"NvidiaOpticalFlowSdkDir={opticalSdkDir}", "EnableNvidiaOpticalFlow=true")
+    laminarDir = os.path.join(dependencies, "laminar")
+    if os.path.isfile(os.path.join(laminarDir, "include", "laminar", "laminar_engine.h")):
+        add_feature(f"LaminarDir={laminarDir}", "EnableLaminarOpticalFlow=true")
+    frayxelDir = os.path.join(dependencies, "frayxel-fg-runtime")
+    if os.path.isfile(os.path.join(frayxelDir, "frayxel_gpu.dll")):
+        add_feature(f"FrayxelFgRuntimeDir={frayxelDir}", "EnableFrayxelFG=true")
+    amdRuntimeDir = os.path.join(dependencies, "dlssnr-amd-runtime")
+    if os.path.isfile(os.path.join(amdRuntimeDir, "dlssnr_core.dll")):
+        add_feature(f"DlssnrAmdRuntimeDir={amdRuntimeDir}")
     if featureProperties:
         msbuildProperties += ";" + ";".join(featureProperties)
 p = subprocess.run(

@@ -4,15 +4,15 @@
 # commit (0.7.6). SDK 1.3.0 feature headers are not in that repo; this script
 # writes the selector names the 1.3.0 DLLs and the public VFX 1.3 guide use.
 # The runtime DLLs and license files are the ones already redistributed in the
-# public Magpie v0.7.1-experimental package, checked against NvidiaVfxRuntime.props.
+# public Magpie v0.7.2-experimental package, checked against NvidiaVfxRuntime.props.
 $ErrorActionPreference = 'Stop'
 $repoRoot = Split-Path $PSScriptRoot -Parent
 $sdk = Join-Path (Split-Path $repoRoot -Parent) 'dependencies\NVIDIA-VFX-SDK-1.3.0.0-windows-x64\core\VideoFX'
 $sdk = [IO.Path]::GetFullPath($sdk)
 $headerCommit = 'f12bd18929e9065cff4f24cb93ac5f4202dc1c4a'
 $headerBase = "https://raw.githubusercontent.com/NVIDIA-Maxine/Maxine-VFX-SDK/$headerCommit"
-$releaseUrl = 'https://github.com/SAOG0721/Magpie/releases/download/v0.7.1-experimental/Magpie-Experimental-x64.zip'
-$releaseSha256 = 'A043AB5AF2629F0F87E7DCF69492789B2AF63A4F4881B70F1EA5AD634E6A306C'
+$releaseUrl = 'https://github.com/SAOG0721/Magpie/releases/download/v0.7.2-experimental/Magpie-Experimental-x64.zip'
+$releaseSha256 = 'E83CEE3F3FECB002563C4CF28DAB94217B09064193A3F5F37F618A922DF041B5'
 $utf8 = New-Object System.Text.UTF8Encoding $false
 
 function New-Directory([string]$Path) {
@@ -132,7 +132,7 @@ $licenseHashes = @{
     'ThirdPartyLicenses.txt' = '207B323C79C8D73A1570378597B77DD6CE15D05D0391D9C4D1AEF628490BBE70'
 }
 
-$zip = Join-Path $sdk '..\..\v0.7.1-experimental-Magpie-Experimental-x64.zip'
+$zip = Join-Path $sdk '..\..\v0.7.2-experimental-Magpie-Experimental-x64.zip'
 $zip = [IO.Path]::GetFullPath($zip)
 Save-Url $releaseUrl $zip $releaseSha256
 
