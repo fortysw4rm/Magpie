@@ -15,6 +15,9 @@
 #if __has_include("EffectParametersViewModel.g.cpp")
 #include "EffectParametersViewModel.g.cpp"
 #endif
+#if __has_include("FrayxelCapabilityItem.g.cpp")
+#include "FrayxelCapabilityItem.g.cpp"
+#endif
 #include "StrHelper.h"
 #include "AppSettings.h"
 #include "ScalingModesService.h"
@@ -24,6 +27,7 @@
 #include "EffectParameterValue.h"
 #include "EffectParameterRules.h"
 #include "DLSSFGParameters.h"
+#include "FrayxelFGParameters.h"
 #include "EffectParameterPopupLayout.h"
 #include "HdrParameterPolicy.h"
 #include "NvidiaVfxParameterPolicy.h"
@@ -136,6 +140,7 @@ EffectParametersViewModel::EffectParametersViewModel(uint32_t scalingModeIdx, ui
 	};
 	com_ptr<ScalingModeParameter> residualToggle;
 	std::array<com_ptr<ScalingModeParameter>, 3> passMaskToggles;
+	const bool isFrayxel = _effectInfo->name == FRAYXEL_FG_EFFECT_NAME_W;
 	for (uint32_t i = 0, size = (uint32_t)displayParams.size(); i < size; ++i) {
 		EffectParameterDesc param = displayParams[i];
 		const auto category = params.find(L"category");
@@ -168,7 +173,7 @@ EffectParametersViewModel::EffectParametersViewModel(uint32_t scalingModeIdx, ui
 				i,
 				hstring(StrHelper::UTF8ToUTF16(
 					param.label.empty() ? param.name : param.label)),
-				isDlssnr && (IsDLSSNRPerformanceParameter(param.name) || param.name == "antiFlicker" || param.name == "modelPreset")
+				isDlssnr && (IsDLSSNRPerformanceParameter(param.name) || param.name == "laminarOpticalFlowQuality" || param.name == "antiFlicker" || param.name == "modelPreset")
 					? double(paramValue.value_or(defaultValue)) : double(normalizedValue),
 				std::move(choices),
 				double(defaultValue));
@@ -229,6 +234,10 @@ EffectParametersViewModel::EffectParametersViewModel(uint32_t scalingModeIdx, ui
 				);
 				paramItem->ConfigureDescriptor(param);
 				if (isWideOklabParam(param.name)) paramItem->AllowNumericTextInput(true);
+				if (isFrayxel) {
+					if (param.name == "adaptiveRefreshRatio") paramItem->ValueSuffix(L"%");
+					else if (param.name == "adaptiveTargetFps") paramItem->ValueSuffix(L" FPS");
+				}
 				paramItem->PropertyChanged({
 					this, &EffectParametersViewModel::_ScalingModeParameter_PropertyChanged });
 
@@ -281,6 +290,9 @@ EffectParametersViewModel::EffectParametersViewModel(uint32_t scalingModeIdx, ui
 		_OKInitSwatches();
 		_OKRefreshLutStatus();
 	}
+	if (IsFrayxelFG()) {
+		_InitFrayxelCapabilities();
+	}
 	_SynchronizeParameters();
 	if (isDlssnr) {
 		_runtimeStatusChangedRevoker = ErrorService::Get().Changed(auto_revoke,
@@ -316,6 +328,111 @@ void EffectParametersViewModel::UpdateLayoutSize(double availableWidth, double a
 
 bool EffectParametersViewModel::IsDLSSNR() const noexcept {
 	return !_IsRemoved() && _effectInfo && _effectInfo->name == L"DLSSNR\\DLSSNR_AI_Filter";
+}
+
+bool EffectParametersViewModel::IsFrayxelFG() const noexcept {
+	return !_IsRemoved() && _effectInfo && _effectInfo->name == L"FrayxelFG\\Frayxel_FrameGeneration";
+}
+
+void EffectParametersViewModel::_SetFrayxelPresetIndex(int32_t value) {
+	if (!IsFrayxelFG() || value < 0) return;
+	const auto normalized = NormalizeFrayxelQualityPreset(static_cast<float>(value));
+	const int32_t next = static_cast<int32_t>(normalized);
+	if (_frayxelPresetIndex == next) return;
+	_frayxelPresetIndex = next;
+	_Data()[L"qualityPreset"] = static_cast<float>(next);
+	{
+		const bool wasSync = std::exchange(_synchronizing, true);
+		auto restore = wil::scope_exit([this, wasSync] { _synchronizing = wasSync; });
+		for (const auto& p : _parameterImpls) {
+			if (_effectInfo->params[p->Index()].name == "qualityPreset") {
+				p->SynchronizeValue(static_cast<float>(next));
+				break;
+			}
+		}
+	}
+	_RefreshFrayxelCapabilities();
+	RaisePropertyChanged(L"IsFrayxelPresetStandard");
+	RaisePropertyChanged(L"IsFrayxelPresetBalanced");
+	RaisePropertyChanged(L"IsFrayxelPresetPerformance");
+	RaisePropertyChanged(L"IsFrayxelPresetModified");
+	RaisePropertyChanged(L"HasModifiedParameters");
+	ScalingService::Get().EffectParameterEdited(_scalingModeIdx, _effectIdx, "qualityPreset", static_cast<float>(next));
+	ScalingModesService::Get().EffectParametersChanged.Invoke(_scalingModeIdx, _effectIdx);
+	_LazySaveAppSettings();
+}
+
+void EffectParametersViewModel::ResetFrayxelPreset() {
+	_SetFrayxelPresetIndex(1);
+}
+
+hstring EffectParametersViewModel::FrayxelPresetHeader() const {
+	const auto loader = ResourceLoader::GetForCurrentView(CommonSharedConstants::APP_RESOURCE_MAP_ID);
+	return loader.GetString(L"EffectParam_FrayxelFG_Frayxel_FrameGeneration_qualityPreset_Label");
+}
+
+hstring EffectParametersViewModel::FrayxelPresetTooltip() const {
+	const auto loader = ResourceLoader::GetForCurrentView(CommonSharedConstants::APP_RESOURCE_MAP_ID);
+	return loader.GetString(L"EffectParam_FrayxelFG_Frayxel_FrameGeneration_qualityPreset_Description");
+}
+
+hstring EffectParametersViewModel::FrayxelPresetStandardLabel() const {
+	const auto loader = ResourceLoader::GetForCurrentView(CommonSharedConstants::APP_RESOURCE_MAP_ID);
+	return loader.GetString(L"EffectParam_FrayxelFG_Frayxel_FrameGeneration_qualityPreset_Option_0");
+}
+
+hstring EffectParametersViewModel::FrayxelPresetBalancedLabel() const {
+	const auto loader = ResourceLoader::GetForCurrentView(CommonSharedConstants::APP_RESOURCE_MAP_ID);
+	return loader.GetString(L"EffectParam_FrayxelFG_Frayxel_FrameGeneration_qualityPreset_Option_1");
+}
+
+hstring EffectParametersViewModel::FrayxelPresetPerformanceLabel() const {
+	const auto loader = ResourceLoader::GetForCurrentView(CommonSharedConstants::APP_RESOURCE_MAP_ID);
+	return loader.GetString(L"EffectParam_FrayxelFG_Frayxel_FrameGeneration_qualityPreset_Option_2");
+}
+
+void EffectParametersViewModel::_InitFrayxelCapabilities() {
+	const auto loader = ResourceLoader::GetForCurrentView(CommonSharedConstants::APP_RESOURCE_MAP_ID);
+	static constexpr std::array<const wchar_t*, 5> kCapLabelKeys{
+		L"FrayxelFG_Cap_FullResFlow",
+		L"FrayxelFG_Cap_FullPrecisionLuma",
+		L"FrayxelFG_Cap_OcclusionGuard",
+		L"FrayxelFG_Cap_ColoredHud",
+		L"FrayxelFG_Cap_GuardedPan"
+	};
+	std::vector<IInspectable> items;
+	items.reserve(kCapLabelKeys.size());
+	_frayxelCapabilityImpls.clear();
+	_frayxelCapabilityImpls.reserve(kCapLabelKeys.size());
+	for (const wchar_t* key : kCapLabelKeys) {
+		auto item = make_self<FrayxelCapabilityItem>(loader.GetString(key), hstring(), false);
+		_frayxelCapabilityImpls.push_back(item);
+		items.push_back(*item);
+	}
+	_frayxelCapabilities = single_threaded_vector(std::move(items));
+	_RefreshFrayxelCapabilities();
+}
+
+void EffectParametersViewModel::_RefreshFrayxelCapabilities() {
+	if (_frayxelCapabilityImpls.size() != 5) return;
+	const auto loader = ResourceLoader::GetForCurrentView(CommonSharedConstants::APP_RESOURCE_MAP_ID);
+	const FrayxelQualityPreset preset = NormalizeFrayxelQualityPreset(_frayxelPresetIndex);
+	const FrayxelPresetCapabilities cap = GetFrayxelPresetCapabilities(preset);
+	_frayxelCapabilityImpls[0]->Update(
+		loader.GetString(cap.fullResFlow ? L"FrayxelFG_CapStatus_FullRes" : L"FrayxelFG_CapStatus_HalfRes"),
+		cap.fullResFlow);
+	_frayxelCapabilityImpls[1]->Update(
+		loader.GetString(cap.fullPrecisionLuma ? L"FrayxelFG_CapStatus_FullFp16" : L"FrayxelFG_CapStatus_SdrCompact"),
+		cap.fullPrecisionLuma);
+	_frayxelCapabilityImpls[2]->Update(
+		loader.GetString(cap.occlusionEdgeGuard ? L"FrayxelFG_CapStatus_On" : L"FrayxelFG_CapStatus_Off"),
+		cap.occlusionEdgeGuard);
+	_frayxelCapabilityImpls[3]->Update(
+		loader.GetString(cap.coloredHudProtection ? L"FrayxelFG_CapStatus_On" : L"FrayxelFG_CapStatus_Off"),
+		cap.coloredHudProtection);
+	_frayxelCapabilityImpls[4]->Update(
+		loader.GetString(cap.guardedPan ? L"FrayxelFG_CapStatus_Auto" : L"FrayxelFG_CapStatus_Off"),
+		cap.guardedPan);
 }
 
 bool EffectParametersViewModel::IsComplexEffect() const noexcept {
@@ -399,7 +516,7 @@ void EffectParametersViewModel::_RebuildDLSSNRGroups() {
 		addCard(L"EffectParam_DLSSNR_Section_ResolutionCadence",
 			{ "resolutionControl", "inputResolutionPercent", "processingMode", "sparseUpdateInterval", "residualTransfer" });
 		addCard(L"EffectParam_DLSSNR_Section_FlowStability",
-			{ "opticalFlowMethod", "amdOpticalFlowMode", "nvidiaOpticalFlowQuality", "antiFlicker", "antiFlickerTimeMs" });
+			{ "opticalFlowMethod", "amdOpticalFlowMode", "nvidiaOpticalFlowQuality", "laminarOpticalFlowQuality", "antiFlicker", "antiFlickerTimeMs" });
 	}
 	_visibleParameters.clear();
 }
@@ -715,7 +832,8 @@ void EffectParametersViewModel::_RefreshConditionalVisibility() {
 		if (_dlssnrTab == 1) {
 			return IsDLSSNRResidualParameter(paramName);
 		}
-		return IsDLSSNRPerformanceParameter(paramName) || paramName == "antiFlicker" || paramName == "antiFlickerTimeMs";
+		return IsDLSSNRPerformanceParameter(paramName) || paramName == "laminarOpticalFlowQuality" ||
+			paramName == "antiFlicker" || paramName == "antiFlickerTimeMs";
 	};
 	for (const auto& parameter : _parameterImpls) {
 		const auto& name = _effectInfo->params[parameter->Index()].name;
@@ -792,12 +910,16 @@ void EffectParametersViewModel::_RefreshConditionalVisibility() {
 				else if (name == "sparseUpdateInterval" && !SupportsDLSSNRUpdateInterval(mode)) visible = false;
 				else if (name == "amdOpticalFlowMode" && method != 1.0f) visible = false;
 				else if (name == "nvidiaOpticalFlowQuality" && method != 2.0f) visible = false;
+				else if (name == "laminarOpticalFlowQuality" && method != 3.0f && method != 4.0f) visible = false;
 				else if (name == "antiFlickerTimeMs" && DLSSNRAntiFlickerMode(getValue) == 0) visible = false;
 				else visible = isDlssnrTabMatch(name);
 			}
 		} else {
 			visible = IsEffectParameterVisible(effect, name, getValue);
 			if (visible && isHdrToSdrMode0 && name != "mode" && !_hdrAdvancedExpanded) {
+				visible = false;
+			}
+			if (visible && IsFrayxelFG() && name == "qualityPreset") {
 				visible = false;
 			}
 		}
@@ -935,6 +1057,20 @@ void EffectParametersViewModel::_SynchronizeParameters() {
 	}
 	_RefreshConditionalVisibility();
 	_RefreshVisibleGroups();
+	if (IsFrayxelFG()) {
+		const auto it = values.find(L"qualityPreset");
+		const int32_t nextPreset = static_cast<int32_t>(
+			NormalizeFrayxelQualityPreset(it == values.end() ? 1.0f : it->second));
+		const bool changed = _frayxelPresetIndex != nextPreset;
+		_frayxelPresetIndex = nextPreset;
+		_RefreshFrayxelCapabilities();
+		if (changed) {
+			RaisePropertyChanged(L"IsFrayxelPresetStandard");
+			RaisePropertyChanged(L"IsFrayxelPresetBalanced");
+			RaisePropertyChanged(L"IsFrayxelPresetPerformance");
+			RaisePropertyChanged(L"IsFrayxelPresetModified");
+		}
+	}
 	RaisePropertyChanged(L"HasModifiedParameters");
 	if (IsOKLab()) {
 		_OKRefreshLutStatus();
@@ -951,11 +1087,19 @@ phmap::flat_hash_map<std::wstring, float>& EffectParametersViewModel::_Data() co
 }
 
 hstring ScalingModeParameter::ValueText() const noexcept {
+	hstring formatted = App::DoubleFormatter().FormatDouble(_value);
+	if (_valueSuffix.empty()) return formatted;
+	std::wstring text(formatted);
+	text += _valueSuffix;
+	return hstring(text);
+}
+
+hstring ScalingModeParameter::EditableValue() const noexcept {
 	return App::DoubleFormatter().FormatDouble(_value);
 }
 
 void ScalingModeParameter::EditableValue(hstring const& text) {
-	if (!IsFloat() || !_isEnabled || !IsPreciseInput() || text == ValueText()) return;
+	if (!IsFloat() || !_isEnabled || !IsPreciseInput() || text == EditableValue()) return;
 	const auto parsed = App::DoubleFormatter().as<Windows::Globalization::NumberFormatting::INumberParser>().ParseDouble(text);
 	const double minimum = (_descriptor && _descriptor->inputStep > 0)
 		? std::max(_minimum, double(_descriptor->editMinimum)) : _minimum;

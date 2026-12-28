@@ -8,6 +8,8 @@
 //!OPTION 0 None
 //!OPTION 1 AMDOF
 //!OPTION 2 NVOF
+//!OPTION 3 Laminar DIS++
+//!OPTION 4 Laminar CPM-LK
 int opticalFlowMethod;
 
 //!PARAMETER
@@ -15,7 +17,6 @@ int opticalFlowMethod;
 //!DEFAULT 1
 //!OPTION 0 Performance
 //!OPTION 1 Quality
-//!OPTION 2 High Quality
 int amdOpticalFlowMode;
 
 //!PARAMETER
@@ -27,6 +28,14 @@ int amdOpticalFlowMode;
 //!OPTION 4 High Quality
 //!OPTION 5 Highest Quality
 int nvidiaOpticalFlowQuality;
+
+//!PARAMETER
+//!LABEL OF Quality
+//!DEFAULT 2
+//!OPTION 0 Performance
+//!OPTION 1 Balanced
+//!OPTION 2 Quality
+int laminarOpticalFlowQuality;
 
 //!TEXTURE
 Texture2D INPUT;
