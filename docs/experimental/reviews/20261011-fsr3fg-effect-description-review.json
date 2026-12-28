@@ -14,7 +14,7 @@
       "level": "advanced",
       "source": {
         "path": "src/Effects/FSR3FG/FSR3_FrameGeneration.hlsl",
-        "sha256": "42c6c2f5bf8a16212c0c9f6eb0cc139aa02811a103d2a1670a46cf695713c46d",
+        "sha256": "dbc2e9986c4cad2697576ca2a5cc72f1a68d1fec89827c855bc7fa2060865140",
         "output": {
           "WIDTH": "INPUT_WIDTH",
           "HEIGHT": "INPUT_HEIGHT"

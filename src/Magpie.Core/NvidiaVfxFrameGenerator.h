@@ -33,6 +33,7 @@ public:
 		const NvidiaVfxCudaFrame* inputCuda = nullptr) noexcept;
 	NvidiaVfxFrameMeasurements TakeMeasurements() noexcept;
 	bool ApplyModel(DeviceResources& resources, ID3D11Texture2D* input, uint32_t model) noexcept;
+	bool ApplyFlowResolution(DeviceResources& resources, ID3D11Texture2D* input, uint32_t resolution) noexcept;
 	void RequestHistoryReset() noexcept;
 	bool Drain() noexcept;
 	void SetProfilerEnabled(bool enabled) noexcept { _profilerEnabled = enabled; }

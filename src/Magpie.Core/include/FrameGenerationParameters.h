@@ -19,7 +19,8 @@ bool NormalizeFrameGenerationParameters(Effect& effect) {
 		effect.name == key("XeSSFG\\XeSS_FrameGeneration") ||
 		effect.name == key("XeSSFG\\XeSS_FrameGeneration_x2_ZeroMV") ||
 		effect.name == key("XeSSFG\\XeSS_MultiFrameGeneration_ZeroMV") ||
-		effect.name == key("NvidiaVFX\\VFG");
+		effect.name == key("NvidiaVFX\\VFG") ||
+		effect.name == key("FrayxelFG\\Frayxel_FrameGeneration");
 	if (!fg) return false;
 	bool changed = effect.parameters.erase(key("duplicateFrameFiltering")) != 0;
 	if (!fsr) return changed;
@@ -37,12 +38,15 @@ bool NormalizeFrameGenerationParameters(Effect& effect) {
 	};
 	// Retired None/missing/invalid method selects the whole default pair. A
 	// hidden old AMD Performance choice must not leak into the new default.
-	if (!valid("opticalFlowMethod", 1, 2)) {
+	if (!valid("opticalFlowMethod", 1, 4)) {
 		store("opticalFlowMethod", 1);
 		store("amdOpticalFlowMode", 1);
 	}
 	if (!valid("amdOpticalFlowMode", 0, AMD_OPTICAL_FLOW_MAX_QUALITY)) store("amdOpticalFlowMode", 1);
-	if (!valid("nvidiaOpticalFlowQuality", 1, 5)) store("nvidiaOpticalFlowQuality", 2);
+	if (!valid("nvidiaOpticalFlowQuality", 1, NVIDIA_OPTICAL_FLOW_MAX_QUALITY)) store("nvidiaOpticalFlowQuality", 2);
+	if (!valid("laminarOpticalFlowQuality", 0, LAMINAR_OPTICAL_FLOW_MAX_QUALITY)) {
+		store("laminarOpticalFlowQuality", float(static_cast<uint8_t>(LAMINAR_OPTICAL_FLOW_DEFAULT_QUALITY)));
+	}
 	return changed;
 }
 

@@ -96,6 +96,16 @@
     <ClInclude Include="EffectHelper.h" />
     <ClInclude Include="EffectsProfiler.h" />
     <ClInclude Include="GpuTelemetryMonitor.h" />
+    <ClInclude Include="GpuTelemetryProviders.h" />
+    <ClInclude Include="third_party\adlx\ADLX.h" />
+    <ClInclude Include="third_party\adlx\ADLXDefines.h" />
+    <ClInclude Include="third_party\adlx\ADLXStructures.h" />
+    <ClInclude Include="third_party\adlx\ADLXVersion.h" />
+    <ClInclude Include="third_party\adlx\ICollections.h" />
+    <ClInclude Include="third_party\adlx\IPerformanceMonitoring.h" />
+    <ClInclude Include="third_party\adlx\ISystem.h" />
+    <ClInclude Include="third_party\adlx\ISystem1.h" />
+    <ClInclude Include="third_party\adlx\ISystem2.h" />
     <ClInclude Include="ProfilerHistory.h" />
     <ClInclude Include="ExclModeHelper.h" />
     <ClInclude Include="FrameSourceBase.h" />
@@ -165,6 +175,9 @@
     <ClInclude Include="DLSSSRUpscaler.h" />
     <ClInclude Include="include\DLSSSRParameters.h" />
     <ClInclude Include="DLSSFrameGenerator.h" />
+    <ClInclude Include="FrayxelFrameGenerator.h" />
+    <ClInclude Include="include\FrayxelFGParameters.h" />
+    <ClInclude Include="include\AdaptiveFrameScheduler.h" />
     <ClInclude Include="include\DlssgSm86Runtime.h" />
     <ClInclude Include="NgxFeatureDiscovery.h" />
     <ClInclude Include="include\DlssgSm86Policy.h" />
@@ -178,6 +191,7 @@
     <ClInclude Include="include\NvidiaVfxParameterPolicy.h" />
     <ClInclude Include="GroupBEffectProtocol.h" />
     <ClInclude Include="DLSSNRFilter.h" />
+    <ClInclude Include="DlssNrRuntime.h" />
     <ClInclude Include="DLSSNRColorShader.h" />
     <ClInclude Include="DLSSNRLocalHistoryShader.h" />
     <ClInclude Include="DLSSNRDetailShader.h" />
@@ -195,6 +209,7 @@
     <ClInclude Include="include\DLSSNRSubmissionWorker.h" />
     <ClInclude Include="FrameGuidanceProvider.h" />
     <ClInclude Include="FrameGuidanceService.h" />
+    <ClInclude Include="FrameGuidanceErrorMapping.h" />
     <ClInclude Include="MotionVectorRequest.h" />
     <ClInclude Include="OpticalFlowSettings.h" />
     <ClInclude Include="include\EffectParameterRules.h" />
@@ -216,8 +231,7 @@
     <ClInclude Include="ZeroFrameGuidanceProvider.h" />
     <ClInclude Include="NvidiaOpticalFlowProvider.h" />
     <ClInclude Include="AmdOpticalFlowProvider.h" />
-    <ClInclude Include="AmdOpticalFlowRefinement.h" />
-    <ClInclude Include="AmdOpticalFlowRefinementShaders.h" />
+    <ClInclude Include="LaminarOpticalFlowProvider.h" />
     <ClInclude Include="FrameGuidanceDiagnostics.h" />
     <ClInclude Include="PassThroughFrames.h" />
     <ClInclude Include="include\EffectParameterResetGesture.h" />
@@ -273,6 +287,12 @@
     <ClCompile Include="Renderer.OKLab.cpp" />
     <ClCompile Include="EffectsProfiler.cpp" />
     <ClCompile Include="GpuTelemetryMonitor.cpp" />
+    <ClCompile Include="GpuTelemetryProviders.cpp">
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="GpuTelemetryAdlxProvider.cpp">
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+    </ClCompile>
     <ClCompile Include="ExclModeHelper.cpp" />
     <ClCompile Include="FrameSourceBase.cpp" />
     <ClCompile Include="FrameTrace.cpp" />
@@ -318,14 +338,16 @@
     <ClCompile Include="WindowHelper.cpp" />
     <ClCompile Include="DLSSSRUpscaler.cpp" />
     <ClCompile Include="DLSSFrameGenerator.cpp" />
+    <ClCompile Include="FrayxelFrameGenerator.cpp" />
     <ClCompile Include="DlssgSm86Runtime.cpp" />
     <ClCompile Include="DLSSNRFilter.cpp" />
+    <ClCompile Include="DlssNrRuntime.cpp" />
     <ClCompile Include="DLSSNRTemporal.cpp" />
     <ClCompile Include="FrameGuidanceService.cpp" />
     <ClCompile Include="ZeroFrameGuidanceProvider.cpp" />
     <ClCompile Include="NvidiaOpticalFlowProvider.cpp" />
     <ClCompile Include="AmdOpticalFlowProvider.cpp" />
-    <ClCompile Include="AmdOpticalFlowRefinement.cpp" />
+    <ClCompile Include="LaminarOpticalFlowProvider.cpp" />
     <ClCompile Include="FrameGuidanceDiagnostics.cpp" />
     <ClCompile Include="PassThroughFrames.cpp" />
     <ClCompile Include="FrameGuidanceD3D12Interop.cpp" />
@@ -345,9 +367,11 @@
     <ClCompile Include="NvidiaVfxFrameGenerator.cpp" />
     <ClCompile Include="$(VFXProxyDir)\NVVideoEffectsProxy.cpp" Condition="($(EnableRTXVideoDenoise) Or $(EnableNvidiaVfx)) And '$(Platform)' == 'x64'">
       <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <TreatWarningAsError>false</TreatWarningAsError>
     </ClCompile>
     <ClCompile Include="$(VFXProxyDir)\nvCVImageProxy.cpp" Condition="($(EnableRTXVideoDenoise) Or $(EnableNvidiaVfx)) And '$(Platform)' == 'x64'">
       <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <TreatWarningAsError>false</TreatWarningAsError>
     </ClCompile>
     <ClCompile Include="$(FSR3SdkDir)\Kits\FidelityFX\api\internal\ffx_assert.cpp" Condition="$(EnableAmdOpticalFlow) And '$(Platform)' == 'x64'">
       <PrecompiledHeader>NotUsing</PrecompiledHeader>
@@ -374,6 +398,115 @@
       <PrecompiledHeader>NotUsing</PrecompiledHeader>
       <DisableSpecificWarnings>4201;%(DisableSpecificWarnings)</DisableSpecificWarnings>
     </ClCompile>
+    <ClCompile Include="$(LaminarDir)\src\laminar_engine.cpp" Condition="'$(_HasLaminarOpticalFlow)' == 'true'">
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <AdditionalIncludeDirectories>$(LaminarDir)\include;$(LaminarDir)\src;$(IntDir)laminar_shaders;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>NOMINMAX;WIN32_LEAN_AND_MEAN;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <TreatWarningAsError>false</TreatWarningAsError>
+    </ClCompile>
+    <ClCompile Include="$(LaminarDir)\src\laminar_shaders.cpp" Condition="'$(_HasLaminarOpticalFlow)' == 'true'">
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <AdditionalIncludeDirectories>$(LaminarDir)\include;$(LaminarDir)\src;$(IntDir)laminar_shaders;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>NOMINMAX;WIN32_LEAN_AND_MEAN;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <TreatWarningAsError>false</TreatWarningAsError>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup Condition="'$(_HasLaminarOpticalFlow)' == 'true'">
+    <LaminarShader Include="$(LaminarDir)\shaders\lam_feature_prep.hlsl">
+      <EntryPoint>CS_PrepL0</EntryPoint>
+      <HeaderName>cs_prep_l0.h</HeaderName>
+      <VarName>g_cs_prep_l0</VarName>
+    </LaminarShader>
+    <LaminarShader Include="$(LaminarDir)\shaders\lam_feature_prep.hlsl">
+      <EntryPoint>CS_DownsampleAntialiased</EntryPoint>
+      <HeaderName>cs_downsample_aa.h</HeaderName>
+      <VarName>g_cs_downsample_aa</VarName>
+    </LaminarShader>
+    <LaminarShader Include="$(LaminarDir)\shaders\lam_feature_prep.hlsl">
+      <EntryPoint>CS_ScdAccumulate</EntryPoint>
+      <HeaderName>cs_scd_accumulate.h</HeaderName>
+      <VarName>g_cs_scd_accumulate</VarName>
+    </LaminarShader>
+    <LaminarShader Include="$(LaminarDir)\shaders\lam_feature_prep.hlsl">
+      <EntryPoint>CS_ScdResolve</EntryPoint>
+      <HeaderName>cs_scd_resolve.h</HeaderName>
+      <VarName>g_cs_scd_resolve</VarName>
+    </LaminarShader>
+    <LaminarShader Include="$(LaminarDir)\shaders\lam_flat_prop.hlsl">
+      <EntryPoint>CS_FlatPropTile</EntryPoint>
+      <HeaderName>cs_flat_prop_tile.h</HeaderName>
+      <VarName>g_cs_flat_prop_tile</VarName>
+    </LaminarShader>
+    <LaminarShader Include="$(LaminarDir)\shaders\lam_flat_prop.hlsl">
+      <EntryPoint>CS_RefineAuxL1</EntryPoint>
+      <HeaderName>cs_refine_aux_l1.h</HeaderName>
+      <VarName>g_cs_refine_aux_l1</VarName>
+    </LaminarShader>
+    <LaminarShader Include="$(LaminarDir)\shaders\lam_solver_dis.hlsl">
+      <EntryPoint>CS_DisCoarseSeed</EntryPoint>
+      <HeaderName>cs_dis_coarse_seed.h</HeaderName>
+      <VarName>g_cs_dis_coarse_seed</VarName>
+    </LaminarShader>
+    <LaminarShader Include="$(LaminarDir)\shaders\lam_solver_dis.hlsl">
+      <EntryPoint>CS_DisRefine</EntryPoint>
+      <HeaderName>cs_dis_refine.h</HeaderName>
+      <VarName>g_cs_dis_refine</VarName>
+    </LaminarShader>
+    <LaminarShader Include="$(LaminarDir)\shaders\lam_solver_dis.hlsl">
+      <EntryPoint>CS_DisConsistencyFill</EntryPoint>
+      <HeaderName>cs_dis_consistency_fill.h</HeaderName>
+      <VarName>g_cs_dis_consistency_fill</VarName>
+    </LaminarShader>
+    <LaminarShader Include="$(LaminarDir)\shaders\lam_solver_dis.hlsl">
+      <EntryPoint>CS_DisEdgeMedian</EntryPoint>
+      <HeaderName>cs_dis_edge_median.h</HeaderName>
+      <VarName>g_cs_dis_edge_median</VarName>
+    </LaminarShader>
+    <LaminarShader Include="$(LaminarDir)\shaders\lam_solver_cpm.hlsl">
+      <EntryPoint>CS_CpmCoarseSeed</EntryPoint>
+      <HeaderName>cs_cpm_coarse_seed.h</HeaderName>
+      <VarName>g_cs_cpm_coarse_seed</VarName>
+    </LaminarShader>
+    <LaminarShader Include="$(LaminarDir)\shaders\lam_solver_cpm.hlsl">
+      <EntryPoint>CS_CpmJfaPropagate</EntryPoint>
+      <HeaderName>cs_cpm_jfa_propagate.h</HeaderName>
+      <VarName>g_cs_cpm_jfa_propagate</VarName>
+    </LaminarShader>
+    <LaminarShader Include="$(LaminarDir)\shaders\lam_solver_cpm.hlsl">
+      <EntryPoint>CS_CpmConsistencyFill</EntryPoint>
+      <HeaderName>cs_cpm_consistency_fill.h</HeaderName>
+      <VarName>g_cs_cpm_consistency_fill</VarName>
+    </LaminarShader>
+    <LaminarShader Include="$(LaminarDir)\shaders\lam_solver_cpm.hlsl">
+      <EntryPoint>CS_CpmMedianParabolic</EntryPoint>
+      <HeaderName>cs_cpm_median_parabolic.h</HeaderName>
+      <VarName>g_cs_cpm_median_parabolic</VarName>
+    </LaminarShader>
+    <LaminarShader Include="$(LaminarDir)\shaders\lam_solver_cpm.hlsl">
+      <EntryPoint>CS_CpmMedianOnly</EntryPoint>
+      <HeaderName>cs_cpm_median_only.h</HeaderName>
+      <VarName>g_cs_cpm_median_only</VarName>
+    </LaminarShader>
+    <LaminarShader Include="$(LaminarDir)\shaders\lam_refine_lk.hlsl">
+      <EntryPoint>CS_RefineInverseLK</EntryPoint>
+      <HeaderName>cs_refine_inverse_lk.h</HeaderName>
+      <VarName>g_cs_refine_inverse_lk</VarName>
+    </LaminarShader>
+    <LaminarShader Include="$(LaminarDir)\shaders\lam_upsample_pack.hlsl">
+      <EntryPoint>CS_UpsamplePack</EntryPoint>
+      <HeaderName>cs_upsample_pack.h</HeaderName>
+      <VarName>g_cs_upsample_pack</VarName>
+    </LaminarShader>
+    <LaminarShader Include="$(LaminarDir)\shaders\lam_upsample_pack.hlsl">
+      <EntryPoint>CS_GlobalMetaReduce</EntryPoint>
+      <HeaderName>cs_global_meta_reduce.h</HeaderName>
+      <VarName>g_cs_global_meta_reduce</VarName>
+    </LaminarShader>
+    <LaminarShader Include="$(LaminarDir)\shaders\lam_upsample_pack.hlsl">
+      <EntryPoint>CS_UpsampleForward</EntryPoint>
+      <HeaderName>cs_upsample_forward.h</HeaderName>
+      <VarName>g_cs_upsample_forward</VarName>
+    </LaminarShader>
   </ItemGroup>
   <ItemGroup>
     <FxCompile Include="shaders\DuplicateFrameCS.hlsl">
@@ -413,6 +546,32 @@
     <Exec Command="powershell -NoProfile -ExecutionPolicy Bypass -File &quot;$(FidelityFXOpticalFlowScript)&quot; -SdkDirectory &quot;$(FSR3SdkDir)&quot; -OutputDirectory &quot;$(IntDir)FidelityFXOpticalFlow&quot; -DxcPath &quot;$(WindowsSdkDir)bin\$(WindowsTargetPlatformVersion)\x64\dxc.exe&quot;" />
     <ItemGroup>
       <FileWrites Include="$(IntDir)FidelityFXOpticalFlow\**\*" />
+    </ItemGroup>
+  </Target>
+  <Target Name="PrepareLaminarShaders"
+          BeforeTargets="GenerateLaminarShaders"
+          Condition="'$(_HasLaminarOpticalFlow)' == 'true'">
+    <PropertyGroup>
+      <_LaminarFxcPath>$(WindowsSdkDir)bin\$(WindowsTargetPlatformVersion)\x64\fxc.exe</_LaminarFxcPath>
+      <_LaminarFxcPath Condition="!Exists('$(_LaminarFxcPath)') And Exists('$(WindowsSdkDir)bin\10.0.26100.0\x64\fxc.exe')">$(WindowsSdkDir)bin\10.0.26100.0\x64\fxc.exe</_LaminarFxcPath>
+    </PropertyGroup>
+    <Error Condition="!Exists('$(_LaminarFxcPath)')" Text="Laminar shader compilation requires Windows SDK fxc.exe at $(_LaminarFxcPath)." />
+    <MakeDir Directories="$(IntDir)laminar_shaders" />
+  </Target>
+  <Target Name="GenerateLaminarShaders"
+          BeforeTargets="ClCompile"
+          DependsOnTargets="PrepareLaminarShaders"
+          Condition="'$(_HasLaminarOpticalFlow)' == 'true'"
+          Inputs="%(LaminarShader.FullPath);$(LaminarDir)\shaders\lam_common.hlsli"
+          Outputs="$(IntDir)laminar_shaders\%(LaminarShader.HeaderName)">
+    <Exec Command="&quot;$(_LaminarFxcPath)&quot; /nologo /T cs_5_0 /E %(LaminarShader.EntryPoint) /O3 /WX /I &quot;$(LaminarDir)\shaders&quot; /Vn %(LaminarShader.VarName) /Fh &quot;$(IntDir)laminar_shaders\%(LaminarShader.HeaderName)&quot; &quot;%(LaminarShader.FullPath)&quot;" />
+  </Target>
+  <Target Name="RegisterLaminarShaderFileWrites"
+          BeforeTargets="ClCompile"
+          AfterTargets="GenerateLaminarShaders"
+          Condition="'$(_HasLaminarOpticalFlow)' == 'true'">
+    <ItemGroup>
+      <FileWrites Include="@(LaminarShader->'$(IntDir)laminar_shaders\%(HeaderName)')" />
     </ItemGroup>
   </Target>
   <ImportGroup Label="ExtensionTargets">

@@ -3,7 +3,6 @@
 #include <cmath>
 #include <cstdint>
 #include <string_view>
-#include <type_traits>
 
 namespace Magpie {
 
@@ -76,29 +75,23 @@ inline NvidiaVfxUpscalePlan PlanNvidiaVfxUpscale(NvidiaVfxExtent input,
 struct NvidiaVfxFrameGenerationSettings {
 	uint32_t multiplier = 2;
 	uint32_t model = 1;
+	// 0 leaves FGX_LARGE_FLOW_RESOLUTION unchanged. Other values are short-edge pixels.
+	uint32_t flowResolution = 0;
 	bool automaticShotDetection = true;
 };
+// SDK 1.3.0 NVVFXVIDEOFRAMEGENERATION_MODE: 0 Performance, 1 Balanced, 2 High.
+// High stays a distinct stored value at every multiplier; 0 and 1 are unchanged.
 inline bool NvidiaVfxVfgModelValid(float value) noexcept {
-	return std::isfinite(value) && (value == 0.f || value == 1.f);
+	return std::isfinite(value) && (value == 0.f || value == 1.f || value == 2.f);
 }
-// Only the retired, formerly valid High value migrates. Unknown/fractional
-// values remain invalid and are handled by the normal parameter policy.
-template<class Effect> bool MigrateNvidiaVfxVfgModel(Effect& effect) {
-	using Key = typename std::remove_reference_t<decltype(effect.parameters)>::key_type;
-	using Char = typename Key::value_type;
-	if constexpr (std::is_same_v<Char, wchar_t>) {
-		if (effect.name != L"NvidiaVFX\\VFG") return false;
-	} else {
-		if (effect.name != NVIDIA_VFX_VFG_ID) return false;
-	}
-	const Key key{ Char('m'), Char('o'), Char('d'), Char('e'), Char('l') };
-	const auto it = effect.parameters.find(key);
-	if (it == effect.parameters.end() || it->second != 2.f) return false;
-	it->second = 1.f;
-	return true;
+inline bool NvidiaVfxVfgFlowResolutionValid(float value) noexcept {
+	return std::isfinite(value) && (value == 0.f || value == 540.f || value == 720.f ||
+		value == 864.f || value == 1080.f);
 }
 inline bool NvidiaVfxFrameGenerationSettingsValid(const NvidiaVfxFrameGenerationSettings& value) noexcept {
-	return value.multiplier >= 2 && value.multiplier <= 8 && NvidiaVfxVfgModelValid(float(value.model));
+	return value.multiplier >= 2 && value.multiplier <= 8 &&
+		NvidiaVfxVfgModelValid(float(value.model)) &&
+		NvidiaVfxVfgFlowResolutionValid(float(value.flowResolution));
 }
 
 } // namespace Magpie

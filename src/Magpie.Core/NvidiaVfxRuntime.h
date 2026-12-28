@@ -9,6 +9,16 @@
 #include <nvVideoEffects.h>
 #include <nvTransferD3D11.h>
 
+// Public Maxine-VFX-SDK 0.7.6 headers end at NVCV_YUV444 = 12 and NVCV_F64 = 10.
+// NVCVImage.dll 1.3.0.0 instantiates NvCVImage_PixelFormat 13 with
+// NvCVImage_ComponentType 11, and its format table names RGB10A2.
+#ifndef NVCV_RGB10A2
+#define NVCV_RGB10A2 ((NvCVImage_PixelFormat)13)
+#endif
+#ifndef NVCV_P32
+#define NVCV_P32 ((NvCVImage_ComponentType)11)
+#endif
+
 namespace Magpie {
 class DeviceResources;
 class NvidiaVfxCudaTimings;

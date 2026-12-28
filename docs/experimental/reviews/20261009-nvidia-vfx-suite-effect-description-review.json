@@ -142,7 +142,7 @@
       "level": "situational",
       "source": {
         "path": "src/Effects/RTXVideo/RTXVideo_HDR.hlsl",
-        "sha256": "58cbc9a6c234ee0ad3c74d71d5f68418dc737b2619a1fee1277d638ab7d2ffb7",
+        "sha256": "3c3f17cdcea1f88b90c2aae48339e8d373113c0a140cbb404ff79ee2c466ec5a",
         "output": {
           "WIDTH": "INPUT_WIDTH",
           "HEIGHT": "INPUT_HEIGHT"
@@ -359,7 +359,7 @@
       },
       "source": {
         "path": "src/Effects/NvidiaVFX/VFG.hlsl",
-        "sha256": "4be9299ad31bea98c059700b74760dab28f1f77e96637d46f6573f86edca06a0",
+        "sha256": "b760304e0d64618fe46a5a0c2a28cf970cf6f916e2874eb8b75848caae3179b4",
         "output": {
           "WIDTH": "INPUT_WIDTH",
           "HEIGHT": "INPUT_HEIGHT"

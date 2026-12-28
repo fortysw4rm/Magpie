@@ -2,6 +2,7 @@
 #include <string_view>
 #include "FramePacingOptions.h"
 #include "DLSSNRParameters.h"
+#include "FrayxelFGParameters.h"
 
 namespace Magpie {
 
@@ -48,6 +49,7 @@ bool IsEffectParameterVisible(std::string_view effect, std::string_view paramete
 		const float method = getValue("opticalFlowMethod", defaultMethod);
 		if (parameter == "amdOpticalFlowMode") return method == 1.0f;
 		if (parameter == "nvidiaOpticalFlowQuality") return method == 2.0f;
+		if (parameter == "laminarOpticalFlowQuality") return method == 3.0f || method == 4.0f;
 	}
 	if (effect == "DLSSNR\\DLSSNR_AI_Filter") {
 		if (parameter == "antiFlickerTimeMs") return DLSSNRAntiFlickerMode(getValue) != 0;
@@ -55,6 +57,25 @@ bool IsEffectParameterVisible(std::string_view effect, std::string_view paramete
 			return true; // Its row also owns the always-available performance toggle.
 		if (IsDLSSNRAdvancedParameter(parameter))
 			return getValue("residualShowAdvanced", 0.f) != 0;
+	}
+	if (effect == FRAYXEL_FG_EFFECT_NAME) {
+		const auto mode = NormalizeFrayxelGenerationMode(getValue("generationMode", 0.f));
+		if (parameter == "multiplier") {
+			return mode == FrayxelGenerationMode::Fixed;
+		}
+		if (parameter == "adaptiveTargetSource") {
+			return mode == FrayxelGenerationMode::Adaptive;
+		}
+		if (parameter == "adaptiveRefreshRatio") {
+			return mode == FrayxelGenerationMode::Adaptive &&
+				NormalizeFrayxelAdaptiveTargetSource(getValue("adaptiveTargetSource", 0.f)) ==
+					FrayxelAdaptiveTargetSource::DisplayRefreshRatio;
+		}
+		if (parameter == "adaptiveTargetFps") {
+			return mode == FrayxelGenerationMode::Adaptive &&
+				NormalizeFrayxelAdaptiveTargetSource(getValue("adaptiveTargetSource", 0.f)) ==
+					FrayxelAdaptiveTargetSource::CustomFps;
+		}
 	}
 	return true;
 }

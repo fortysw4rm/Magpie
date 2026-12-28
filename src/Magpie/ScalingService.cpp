@@ -978,20 +978,22 @@ uint64_t ScalingService::_BeginScalingLoading(
 		for (const auto& ef : effects) {
 			bool usesAmdOF = false;
 			bool usesNvidiaOF = false;
+			bool usesLaminarOF = false;
 			if (auto it = ef.parameters.find("opticalFlowMethod"); it != ef.parameters.end()) {
 				const int method = static_cast<int>(std::lround(it->second));
 				if (method == 1) usesAmdOF = true;
 				else if (method == 2) usesNvidiaOF = true;
+				else if (method == 3 || method == 4) usesLaminarOF = true;
 			} else if (IsFSR3FrameGenerationEffectName(ef.name)) {
 				usesAmdOF = true;
 			}
-			if (!usesAmdOF && !usesNvidiaOF && IsDLSSFrameGenerationEffectName(ef.name)) {
+			if (!usesAmdOF && !usesNvidiaOF && !usesLaminarOF && IsDLSSFrameGenerationEffectName(ef.name)) {
 				if (auto pIt = ef.parameters.find("renderPreset"); pIt != ef.parameters.end() &&
 					static_cast<int>(std::lround(pIt->second)) == 3) {
 					usesAmdOF = true;
 				}
 			}
-			planInputs.push_back(StartupEffectPlanInput{ ef.name, usesAmdOF, usesNvidiaOF });
+			planInputs.push_back(StartupEffectPlanInput{ ef.name, usesAmdOF, usesNvidiaOF, usesLaminarOF });
 		}
 		const uint64_t startupSessionId = _startupSessionId.fetch_add(1, std::memory_order_relaxed) + 1;
 		_activeStartupSessionId.store(startupSessionId, std::memory_order_release);
